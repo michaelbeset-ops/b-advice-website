@@ -54,6 +54,342 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "containertuintjes-bijplaatsingen",
+    categorie: "Analyse",
+    datum: "2026-11-29",
+    h1: "Containertuintjes: wanneer helpen ze tegen bijplaatsingen en wanneer niet?",
+    lead:
+      "Een plantenbak rond een ondergrondse container is een van de goedkoopste maatregelen tegen bijplaatsingen. Hij werkt alleen op een bepaald soort bijplaatsing, en hij werkt tegen u zodra het groen verwaarloosd raakt.",
+    samenvatting:
+      "Een containertuintje is een goedkope maatregel tegen bijplaatsingen, maar hij werkt alleen op een bepaald soort bijplaatsing en vraagt onderhoud dat vaak niet is geregeld.",
+    meta: {
+      titel: "Containertuintjes tegen bijplaatsingen",
+      omschrijving:
+        "Wanneer een containertuintje bijplaatsingen bij een ondergrondse container terugdringt, wanneer niet, en wat het in beheer vraagt.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Rond een ondergrondse container een plantenbak of een lage omheining met groen zetten: een containertuintje. De maatregel is populair omdat hij weinig kost in verhouding tot camera's, handhaving of extra lediging, en omdat hij zonder lange besluitvorming kan worden uitgevoerd.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat maakt het ook een maatregel die gemakkelijk op de verkeerde locatie belandt. Een tuintje grijpt namelijk aan op een specifiek mechanisme, en op locaties waar een ander mechanisme speelt, verandert er niets behalve de onderhoudspost.",
+      },
+      { type: "h2", tekst: "Waarop een containertuintje aangrijpt" },
+      {
+        type: "p",
+        tekst:
+          "Bijplaatsing is zelden één gedrag. Er zitten op zijn minst drie verschillende soorten achter, en die reageren niet hetzelfde op dezelfde maatregel.",
+      },
+      {
+        type: "lijst",
+        items: [
+          "<strong>De zak die niet past.</strong> Iemand komt met afval, de container zit vol of is buiten gebruik, en de zak blijft staan. Dit is een capaciteits- of storingsprobleem.",
+          "<strong>De zak die makkelijker naast kan.</strong> De container werkt, maar naast zetten kost minder moeite, of er staat al iets. Hier speelt de sociale norm op die plek.",
+          "<strong>Het bewust gedumpte.</strong> Een matras, bouwafval, een bedrijfsvracht. Dit is geen gemak maar een keuze om de eigen kosten op de gemeente af te wentelen.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Een containertuintje werkt vooral op de tweede soort. Het haalt de vrije ruimte naast de zuil weg waar een zak vanzelfsmeldend terechtkomt, en het laat zien dat iemand deze plek bijhoudt. Dat verschuift de norm: naast een verzorgde plantenbak iets neerzetten voelt anders dan op een kale tegel waar al een zak staat.",
+      },
+      {
+        type: "let-op",
+        label: "Belangrijk",
+        tekst:
+          "Op de eerste soort doet een tuintje niets. Zit de container structureel vol of is hij vaak in storing, dan verplaatst u de zakken naar de rand van het tuintje. Meet dus eerst de vulgraad en de storingshistorie voordat u groen plaatst.",
+      },
+      { type: "h2", tekst: "Waar het meestal misgaat" },
+      {
+        type: "h3", tekst: "Het onderhoud is niet geregeld" },
+      {
+        type: "p",
+        tekst:
+          "Dit is de grootste faalfactor, en hij is voorspelbaar. Een tuintje werkt doordat de plek er verzorgd uitziet. Zodra het groen verwaarloosd is en er zwerfafval tussen de planten ligt, zegt de plek precies het tegenovergestelde: hier let niemand op. De maatregel werkt dan tegen u, want u heeft een rommelige plek gemaakt van een plek die alleen maar kaal was.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Leg daarom vóór plaatsing vast wie het groen bijhoudt, met welke frequentie, en uit welk budget. Dat is vaker een andere afdeling dan afval, en daar strandt het in de praktijk.",
+      },
+      {
+        type: "h3", tekst: "Het tuintje blokkeert het werk" },
+      {
+        type: "p",
+        tekst:
+          "Een ondergrondse container wordt geleegd met een kraanwagen. Die heeft een opstelplaats nodig en vrije ruimte boven en naast de container. Een bak die te dicht op de zuil staat, maakt lediging lastiger of onmogelijk, en dan wordt uw tuintje bij de eerste klacht van de inzamelaar weer weggehaald.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Datzelfde geldt voor onderhoud aan de container zelf en voor de toegankelijkheid van de inwerpzuil voor mensen die slecht ter been zijn of een rollator gebruiken. Stem het ontwerp af met de inzamelaar voordat de bak er staat.",
+      },
+      {
+        type: "h3", tekst: "Het tuintje wordt de nieuwe aflegplek" },
+      {
+        type: "p",
+        tekst:
+          "Een brede rand op de juiste hoogte is een bankje dat niet als bankje bedoeld is. Een plantenbak met een vlakke bovenrand is een aflegplek. Kies een vorm zonder bruikbaar horizontaal vlak, en vul het groen zo in dat er geen lege plek overblijft waar een zak precies past.",
+      },
+      { type: "h2", tekst: "Hoe u de locaties kiest" },
+      {
+        type: "p",
+        tekst:
+          "Containertuintjes bij alle containers plaatsen is duur en grotendeels verspild. De maatregel hoort op de locaties waar het gedrag past bij wat een tuintje doet.",
+      },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "Zet de meldingen per locatie op een rij",
+            tekst:
+              "Niet gemeentebreed, maar per container. Bijplaatsingen concentreren zich altijd op een beperkt aantal plekken, en dat zijn de enige plekken waar een maatregel iets kan opleveren.",
+          },
+          {
+            titel: "Scheid capaciteit van gedrag",
+            tekst:
+              "Leg de vulgraad en de storingsmeldingen naast de bijplaatsingsmeldingen. Loopt de container regelmatig vol of valt hij uit, dan is dat eerst aan zet. Groen lost geen volumeprobleem op.",
+          },
+          {
+            titel: "Kijk naar wat er bijstaat",
+            tekst:
+              "Zijn het huisvuilzakken of is het grofvuil en bouwafval? Bij het tweede is een tuintje niet het antwoord en moet u naar handhaving, de route naar het afvalbrengstation of de regeling voor grofvuil kijken.",
+          },
+          {
+            titel: "Toets de uitvoerbaarheid met de inzamelaar",
+            tekst:
+              "Opstelplaats, vrije hoogte, bereikbaarheid van de zuil. Een ontwerp dat de lediging hindert, haalt het eerste jaar niet.",
+          },
+          {
+            titel: "Leg het onderhoud vast voordat u plaatst",
+            tekst:
+              "Wie, hoe vaak, uit welk budget. Zonder dit antwoord plaatst u geen tuintje, want een verwaarloosd tuintje is slechter dan geen tuintje.",
+          },
+          {
+            titel: "Meet dezelfde locatie opnieuw",
+            tekst:
+              "Vergelijk de meldingen op de aangepaste locaties met een vergelijkbare locatie zonder tuintje. Anders weet u niet of de daling van het tuintje komt of van het seizoen.",
+          },
+        ],
+      },
+      {
+        type: "kader",
+        titel: "Waarom het per locatie vastleggen loont",
+        inhoud: [
+          {
+            type: "p",
+            tekst:
+              "Wie bij welke container welke maatregel heeft genomen, en wanneer, is precies de informatie die u een jaar later nodig heeft om te bepalen of het geholpen heeft. Zonder die vastlegging is elke evaluatie een gesprek over gevoelens.",
+          },
+          {
+            type: "lijst",
+            items: [
+              "Welke maatregel is op welke locatie genomen, en op welke datum",
+              "Hoeveel meldingen die locatie ervoor en erna had",
+              "Wie het onderhoud doet en met welke frequentie",
+              "Of de inzamelaar de locatie na de aanpassing nog goed kan legen",
+            ],
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat is dezelfde registratie waarop u later uw vervangingsplanning baseert. Meer daarover staat op onze pagina over <a href=\"/diensten/containerregistratie/\">containerregistratie</a>, en de bredere aanpak van bijplaatsingen staat bij <a href=\"/bijplaatsingen-voorkomen/\">bijplaatsingen voorkomen</a>.",
+      },
+      { type: "h2", tekst: "Wat een tuintje niet is" },
+      {
+        type: "p",
+        tekst:
+          "Een containertuintje is geen alternatief voor voldoende capaciteit, geen alternatief voor handhaving bij echte dumpingen en geen alternatief voor een locatie die vanaf het begin verkeerd is gekozen. Het is een goedkope correctie op een plek die het grotendeels goed doet en waar het gemak de verkeerde kant op wijst.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Staat een container op een plek die structureel niet werkt, dan is de vraag niet welk groen erbij moet, maar of de locatie moet worden aangepast of verplaatst. Dat begint bij een <a href=\"/diensten/locatieonderzoek/\">locatieonderzoek</a>.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Wat is een containertuintje?",
+            antwoord:
+              "Een plantenbak of een lage omheining met groen rond een ondergrondse container, bedoeld om de vrije ruimte naast de inwerpzuil weg te halen en de plek verzorgd te laten lijken, zodat er minder afval naast wordt gezet.",
+          },
+          {
+            vraag: "Helpt een containertuintje tegen bijplaatsingen?",
+            antwoord:
+              "Op locaties waar mensen hun zak naast zetten omdat dat makkelijker is of omdat er al iets staat, kan het helpen. Op locaties waar de container te vaak vol of in storing is, of waar bewust grofvuil wordt gedumpt, verandert het niets aan de oorzaak.",
+          },
+          {
+            vraag: "Wat kost een containertuintje in beheer?",
+            antwoord:
+              "De aanleg is beperkt, maar het groen moet worden bijgehouden en het zwerfafval ertussen moet eruit. Die post loopt door zolang het tuintje er staat en is de reden dat de maatregel vaak mislukt: zonder onderhoud ziet de plek er juist rommeliger uit dan ervoor.",
+          },
+          {
+            vraag: "Hindert een containertuintje de lediging?",
+            antwoord:
+              "Dat kan, en daarom hoort het ontwerp met de inzamelaar te worden afgestemd. De kraanwagen heeft een opstelplaats en vrije ruimte nodig, en de inwerpzuil moet toegankelijk blijven, ook voor mensen met een rollator.",
+          },
+          {
+            vraag: "Bij hoeveel containers moet u een tuintje plaatsen?",
+            antwoord:
+              "Alleen bij de locaties die in de meldingen naar voren komen en waar het gedrag past bij wat een tuintje doet. Gemeentebreed plaatsen kost veel en levert op de meeste locaties niets op, omdat daar geen probleem was.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Bijplaatsingen aanpakken",
+        kop: "Weten welke locaties welke maatregel nodig hebben",
+        tekst:
+          "Wij brengen per container in kaart wat er misgaat en of het een capaciteits-, locatie- of gedragsprobleem is, zodat u maatregelen neemt op de plekken waar ze iets opleveren.",
+      },
+    ],
+  },
+  {
+    slug: "ondergrondse-container-verplaatsen",
+    categorie: "Analyse",
+    datum: "2026-11-29",
+    h1: "Een ondergrondse container verplaatsen: wat er bij komt kijken",
+    lead:
+      "Een container tien meter opschuiven klinkt als een kleine ingreep. Het is een nieuw civiel project op de nieuwe plek, plus sloopwerk op de oude. Dat verandert de afweging.",
+    samenvatting:
+      "Een ondergrondse container verplaatsen is technisch een nieuwe plaatsing plus een sloop. Wat dat betekent voor de afweging tussen verplaatsen, opheffen en laten staan.",
+    meta: {
+      titel: "Ondergrondse container verplaatsen",
+      omschrijving:
+        "Wat het verplaatsen van een ondergrondse container technisch en bestuurlijk vraagt, en wanneer verplaatsen, opheffen of wachten de betere keuze is.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Het verzoek komt er bijna altijd van buiten: bewoners hebben bezwaar, de straat wordt heringericht, er komt nieuwbouw bij, of de plek blijkt verkeersonveilig. En het verzoek klinkt klein, want de container staat er al en hoeft alleen een stukje op te schuiven.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Technisch is dat niet wat er gebeurt. Een ondergrondse container zit in een betonnen put in de grond. Die put gaat niet mee. Op de nieuwe plek moet alles opnieuw: ontgraven, de put stellen, aansluiten, bestraten. Op de oude plek moet de put eruit en het gat dicht. U doet dus een nieuwe plaatsing en een sloop, en betaalt beide.",
+      },
+      { type: "h2", tekst: "Wat er op de nieuwe plek opnieuw moet" },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Een nieuwe KLIC-melding.</strong> De nieuwe plek is een andere plek, dus de kabels en leidingen moeten opnieuw worden uitgezocht. Tien meter verschil kan betekenen dat u ergens in zit.",
+          "<strong>Ontgraving en fundering.</strong> Volledig nieuw werk, met dezelfde afhankelijkheden als bij een eerste plaatsing: de grondwaterstand, de grondsoort, eventuele bemaling.",
+          "<strong>Bestrating en inrichting.</strong> Op de nieuwe plek opnieuw, en op de oude plek herstel. Vaak in afwijkend materiaal, wat zichtbaar blijft tenzij het samenloopt met een herinrichting.",
+          "<strong>Vergunning en verkeersmaatregelen.</strong> Een nieuwe locatie is een nieuw besluit, met de bijbehorende procedure en bezwaarmogelijkheid.",
+          "<strong>Een stroomaansluiting, als er toegangscontrole op zit.</strong> Dit is de post die het vaakst de planning bepaalt, want de doorlooptijd ligt bij de netbeheerder en niet bij de aannemer.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Welke van deze posten bij u zwaar weegt, hangt af van de ondergrond en de omgeving. Hoe die posten zich tot elkaar verhouden staat op onze pagina over de <a href=\"/kosten-ondergrondse-afvalcontainer/\">kosten van een ondergrondse afvalcontainer</a>, en wat de KLIC-melding inhoudt leest u bij <a href=\"/klic-melding-containerplaatsing/\">KLIC-melding bij containerplaatsing</a>.",
+      },
+      {
+        type: "let-op",
+        label: "Let op",
+        tekst:
+          "Houd er rekening mee dat de container en de put niet per definitie opnieuw bruikbaar zijn. Of de bestaande container na uitnemen nog voldoet, is een inspectievraag en geen aanname. Reken daar bij de afweging mee en controleer het voordat u begint.",
+      },
+      { type: "h2", tekst: "De vraag die eerst gesteld moet worden" },
+      {
+        type: "p",
+        tekst:
+          "Omdat verplaatsen de kosten heeft van een nieuwe plaatsing, is de reële vraag niet waar de container heen moet, maar of dit de verstandigste besteding is van dat bedrag. Er zijn vier antwoorden, en verplaatsen is er maar één van.",
+      },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "De locatie aanpassen in plaats van verplaatsen",
+            tekst:
+              "Bij klachten over overlast, rommel of geluid is de plek zelf vaak niet het probleem. Een andere inrichting rondom, aandacht voor bijplaatsingen of een andere ledigingsfrequentie kan de klacht wegnemen zonder civiel werk.",
+          },
+          {
+            titel: "De container opheffen",
+            tekst:
+              "Als er in de buurt voldoende capaciteit is, kan opheffen goedkoper en duurzamer zijn dan verplaatsen. Toets dan eerst de loopafstand voor de aangewezen huishoudens en de vulgraad van de containers die het moeten overnemen.",
+          },
+          {
+            titel: "Verplaatsen",
+            tekst:
+              "De juiste keuze als de locatie fundamenteel niet werkt: verkeersonveilig, niet bereikbaar voor de inzamelwagen, of op een plek die door herinrichting verdwijnt. Behandel het dan als een nieuw plaatsingsproject, niet als een aanpassing.",
+          },
+          {
+            titel: "Meeliften op een herinrichting",
+            tekst:
+              "Staat er werk aan de straat op de planning, dan is dat het moment. Grondwerk, bestrating en verkeersmaatregelen zijn dan toch al nodig, en het verschil in bestrating valt niet op. Dit is bijna altijd de goedkoopste route.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Die vierde route vraagt wel dat u het weet. Een containerpark dat in beeld is, met locatie, uitvoering, leeftijd en toegangsregime per container, laat zich koppelen aan de planning voor wegen en herinrichting. Dat is de reden dat <a href=\"/diensten/containerregistratie/\">containerregistratie</a> en het <a href=\"/diensten/meerjaren-investeringsplan/\">meerjaren investeringsplan</a> geld opleveren en niet alleen kosten.",
+      },
+      { type: "h2", tekst: "Als bewoners om verplaatsing vragen" },
+      {
+        type: "p",
+        tekst:
+          "Een verzoek van bewoners is zelden een verzoek om een andere plek. Het is een verzoek om minder overlast, en de plek is wat zij kunnen aanwijzen. Verplaatst u op die basis, dan verhuist de overlast mee en krijgt u hetzelfde verzoek van de nieuwe buren.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Begin daarom bij de klacht in plaats van bij de locatie. Gaat het om rommel, dan is het een bijplaatsingsvraagstuk. Gaat het om geluid bij het legen, dan speelt het tijdstip van de route. Gaat het om de aanblik, dan kan de uitvoering het punt zijn: een semi-ondergrondse container is zichtbaarder dan een volledig ondergrondse. Dat verschil staat op onze pagina over <a href=\"/semi-ondergrondse-container/\">semi-ondergronds versus ondergronds</a>.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Blijkt de locatie wel het probleem, dan is een onderbouwd besluit ook bestuurlijk sterker. Een <a href=\"/diensten/locatieonderzoek/\">locatieonderzoek</a> waarin loopafstand, capaciteit, bereikbaarheid en ondergrond staan, is uitlegbaar in een bezwaarprocedure; een verplaatsing op basis van wie het hardst klaagt, is dat niet.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Kun je een ondergrondse container verplaatsen?",
+            antwoord:
+              "Ja, maar het is geen kleine ingreep. De betonnen put blijft in de grond en gaat niet mee, dus op de nieuwe plek moet opnieuw worden ontgraven, gefundeerd, aangesloten en bestraat, en op de oude plek moet de put eruit en het gat dicht.",
+          },
+          {
+            vraag: "Wat kost het verplaatsen van een ondergrondse container?",
+            antwoord:
+              "Reken op de kosten van een nieuwe plaatsing plus het verwijderen van de oude put en het herstel van de bestrating. Hoe hoog dat uitvalt hangt af van de ondergrond, de grondwaterstand, de kabels en leidingen op de nieuwe plek en of er een netaansluiting nodig is.",
+          },
+          {
+            vraag: "Is een nieuwe KLIC-melding nodig bij verplaatsing?",
+            antwoord:
+              "Ja. De melding hoort bij de plek waar u gaat graven, dus een andere plek vraagt een nieuwe melding. Ook een paar meter verschil kan betekenen dat u op kabels of leidingen uitkomt die op de oude plek geen rol speelden.",
+          },
+          {
+            vraag: "Kan de bestaande container worden hergebruikt?",
+            antwoord:
+              "Dat hangt af van de staat na uitnemen en is een inspectievraag, geen aanname. Laat het vaststellen voordat u de verplaatsing doorrekent, want een container die niet terug kan, verandert de kosten van het project.",
+          },
+          {
+            vraag: "Wanneer is verplaatsen een slecht idee?",
+            antwoord:
+              "Als de klacht niet over de plek gaat maar over rommel, geluid of aanblik. Dan verhuist de overlast mee naar de nieuwe locatie. Ook als er binnen een paar jaar een herinrichting van de straat op de planning staat: dan is meeliften met dat werk vrijwel altijd goedkoper.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Locatie heroverwegen",
+        kop: "Verplaatsen, aanpassen of opheffen",
+        tekst:
+          "Wij onderzoeken wat er op de locatie werkelijk misgaat en wat de alternatieven kosten, zodat u een besluit neemt dat in een bezwaarprocedure overeind blijft.",
+      },
+    ],
+  },
+  {
     slug: "open-containers-zonder-afvalpas-venlo",
     samenvatting:
       "Venlo wil de afvalpas van de containers in de Geresstraat halen om dumpingen terug te dringen. Dat is het omgekeerde van wat gemeenten meestal doen.",
