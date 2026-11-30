@@ -1785,9 +1785,9 @@ export const contact = {
 export const bOrganized = {
   slug: "b-organized",
   meta: {
-    titel: "B-Organized: containerbeheer software | B-Advice",
+    titel: "B-Organized: containerbeheer software voor gemeenten",
     omschrijving:
-      "B-Organized is het digitale platform voor containerbeheer. Beheer uw " +
+      "Containerbeheer software voor gemeenten en afvalverwerkers. Beheer uw " +
       "containerpark, plan onderhoud en monitor vulgraden via één dashboard.",
   },
   h1: "B-Organized",
