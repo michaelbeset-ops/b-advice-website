@@ -1,0 +1,91 @@
+---
+/**
+ * Verborgen instructiepagina voor B-Organized: de RF-werkbon (refurbishen in
+ * drie stappen), op verzoek van TTC Nederland.
+ *
+ * Bedoeld voor TTC, collega's van B-Advice en de gemeente. De link staat in
+ * de mail. Daarom staat hij op noindex, hangt hij nergens in het menu, de
+ * footer of het nieuwsoverzicht, en is hij in astro.config.mjs uit de sitemap
+ * gefilterd. Let op, verborgen is niet beveiligd. Wie de link heeft, kan hem
+ * openen.
+ *
+ * Video vervangen: zet het nieuwe bestand in public/assets/instructies/
+ * (mp4, H.264, liggend 16:9) en pas hieronder `video` en `poster` aan.
+ */
+import Base from "../../layouts/Base.astro";
+import Kader from "../../components/Kader.astro";
+import Kop from "../../components/Kop.astro";
+
+const video = "/assets/instructies/b-organized-rf-werkbon.mp4";
+const poster = "/assets/instructies/b-organized-rf-werkbon-poster.webp";
+
+const stappen = [
+  "Klik op het planbord van Werkbonnen op RF-werkbon.",
+  "Kies de gemeente, het depot en de monteur, en vink de containers aan die gerefurbisht worden.",
+  "Kies de tijdelijke container uit het depot, of vul alleen het containernummer in. Hij schuift vanzelf door naar de volgende locatie.",
+  "Per locatie komen er drie werkbonnen: wisselen, refurbish in depot en terugplaatsen. Plan ze in zoals elke werkbon.",
+  "Bij stap 1 vult de monteur het rapport in over de staat van de veiligheidsvoorziening en de put, maakt een foto en meldt gereed.",
+  "Kantoor keurt elke stap goed. Pas dan legt het platform vast waar de containers staan.",
+];
+---
+
+<Base
+  titel="Instructie B-Organized: de RF-werkbon | B-Advice"
+  omschrijving="Korte instructievideo voor B-Organized. Zo refurbish je containers in drie stappen: wisselen, refurbish in depot en terugplaatsen."
+  nietIndexeren
+>
+  <section class="bg-paper-2">
+    <Kader als="div" id="inhoud" klasse="pt-8 pb-14 sm:pt-12 lg:pt-16 lg:pb-24">
+      <p class="text-sm font-semibold uppercase tracking-wide text-ink-4">Instructie B-Organized</p>
+      <Kop
+        als="h1"
+        tekst="De RF-werkbon"
+        accent="RF-werkbon"
+        klasse="mt-2 text-2xl font-extrabold text-ink lg:text-3xl"
+      />
+      <p class="mt-3 max-w-[60ch] text-lg font-medium text-ink-2">
+        In tweeënhalve minuut zie je hoe je containers refurbisht in drie stappen: wisselen, refurbish in depot en terugplaatsen.
+      </p>
+
+      <div class="mt-8 rounded-[1.25rem] bg-ink p-1.5 shadow-[0_24px_64px_rgb(18_33_26/0.22)] sm:p-2">
+        <video
+          src={video}
+          poster={poster}
+          controls
+          playsinline
+          preload="metadata"
+          width="1920"
+          height="1080"
+          class="block aspect-video w-full rounded-[1rem] bg-ink"
+        >
+          <a href={video}>Bekijk de video</a>
+        </video>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-x-16">
+        <div>
+          <h2 class="font-display text-xl font-bold text-ink">De stappen</h2>
+          <ol class="mt-4 grid gap-3">
+            {
+              stappen.map((stap, i) => (
+                <li class="flex items-start gap-3 text-base text-ink-2">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                    {i + 1}
+                  </span>
+                  {stap}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div class="rounded-kaart border border-line bg-wit p-5">
+          <h2 class="font-display text-base font-bold text-ink">Zo kom je hier</h2>
+          <p class="mt-2 text-base text-ink-2">Werkbonnen → planbord → RF-werkbon</p>
+          <p class="mt-4 text-sm text-ink-4">
+            Eerst nodig: een depot in de gemeente (de + in de kolom Depot op het bord). Op de container zie je bij Reis elke stap terug.
+          </p>
+        </div>
+      </div>
+    </Kader>
+  </section>
+</Base>
