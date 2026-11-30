@@ -54,6 +54,164 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "afmetingen-ondergrondse-container",
+    categorie: "Uitleg",
+    datum: "2026-11-30",
+    h1: "Afmetingen van een ondergrondse container: put, zuil en de ruimte eromheen",
+    lead:
+      "Een ondergrondse container van 5 m³ zit in een betonnen put van ongeveer 1,7 tot 1,95 meter in het vierkant en 2,6 tot 2,85 meter diep. Maar de put is zelden wat bepaalt of een locatie past. Dat doet de ruimte die de kraanauto nodig heeft.",
+    samenvatting:
+      "Hoe groot is een ondergrondse container? De maten van put en bouwkuip, de inwerpopeningen, en de ruimte die lediging, kabels, bomen en gevels vragen, uit gemeentelijke programma's van eisen.",
+    meta: {
+      titel: "Afmetingen ondergrondse container: put en ruimte",
+      omschrijving:
+        "Afmetingen van een ondergrondse container van 5 m³: put, bouwkuip, inwerpopening en de ruimte voor lediging, kabels, bomen en gevels. Met bandbreedtes uit gemeentelijke eisen.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "De vraag naar de afmetingen komt meestal op twee momenten: bij het zoeken naar een locatie, en bij het opstellen van een programma van eisen. In beide gevallen is het goed om drie maten uit elkaar te houden: de put in de grond, de bouwkuip die u daarvoor graaft, en de vrije ruimte die nodig is om de container te legen.",
+      },
+      {
+        type: "p",
+        tekst:
+          "De maten hieronder komen uit programma's van eisen en plaatsingscriteria van gemeenten. Ze verschillen per leverancier en per gemeente, daarom staan ze als bandbreedte. Voor een concreet project gelden altijd de tekeningen van de gekozen leverancier.",
+      },
+      {
+        type: "cijfers",
+        label: "Een ondergrondse container van 5 m³",
+        sub: "Bandbreedte uit de programma's van eisen en plaatsingsinstructies van Oss, Kampen, Echt-Susteren, Lochem en Teylingen.",
+        bron: "Gemeentelijke programma's van eisen en plaatsingscriteria, zie de bronnen onderaan",
+        items: [
+          { waarde: "1,7 tot 1,95 m", label: "buitenmaat van de betonput, in het vierkant" },
+          { waarde: "2,6 tot 2,85 m", label: "hoogte van de put" },
+          { waarde: "circa 6.500 kg", label: "gewicht van de betonput (Oss)" },
+          { waarde: "5 tot 7 m", label: "maximale afstand van de weg tot de container" },
+        ],
+      },
+      { type: "h2", tekst: "Welke inhoud is gangbaar?" },
+      {
+        type: "p",
+        tekst:
+          "In gangbare programma's van eisen is 5 m³ de norm, voor restafval en voor papier en karton. Teylingen gebruikt 5 m³ ook voor glas en textiel. Kleinere putten van 3,5 en 4 m³ komen vooral voor in bestaande containerparken. Leverancier Engels biedt binnencontainers van 3, 4 en 5 m³ aan.",
+      },
+      { type: "h2", tekst: "De put en de bouwkuip" },
+      {
+        type: "p",
+        tekst:
+          "De betonput is een vierkante bak die in zijn geheel in de grond gaat. Voor een put van 5 m³ liggen de buitenmaten tussen ongeveer 1,67 en 1,95 meter in het vierkant, met een hoogte van 2,6 tot 2,85 meter. De binnenmaat is ongeveer 15 tot 25 centimeter kleiner.",
+      },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Oss:</strong> buitenmaat 1950 x 1950 x 2600 mm, binnenmaat 1710 x 1710 x 2480 mm. De bouwkuip is 2,6 x 2,6 meter en 2,9 meter diep.",
+          "<strong>Kampen:</strong> buitenmaat 1665 x 1665 x 2830 mm, binnenmaat 1485 x 1485 x 2680 mm.",
+          "<strong>Echt-Susteren:</strong> put 1680 x 1680 x 2830 mm, met rondom 10 cm werkruimte en per locatie 2,5 x 2,5 meter.",
+          "<strong>Lochem:</strong> put 1800 x 1800 x 2850 mm, zakkist 2500 x 2500 mm.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "De bouwkuip is dus ruimer en dieper dan de put zelf. Juist die extra ruimte bepaalt of u vrij blijft van kabels en leidingen. Waar die liggen, blijkt pas uit de <a href=\"/klic-melding-containerplaatsing/\">KLIC-melding</a>, en daarom hoort die vooraan in het <a href=\"/diensten/locatieonderzoek/\">locatieonderzoek</a>.",
+      },
+      {
+        type: "let-op",
+        label: "Let op",
+        tekst:
+          "De betonput alleen weegt in de eisen van Oss circa 6.500 kilo, met binnenbak en veiligheidsvloer tot 7.500 kilo. Bij het stellen van de put moet de kraan dat gewicht op de werkafstand aankunnen. Neem dat mee in de planning van de plaatsing, zeker op locaties waar de kraan niet dichtbij kan staan.",
+      },
+      { type: "h2", tekst: "De inwerpzuil en de openingen" },
+      {
+        type: "p",
+        tekst:
+          "Boven de grond staat alleen de inwerpzuil. De opening verschilt per afvalstroom, en per gemeente:",
+      },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Restafval:</strong> een trommel van 40, 60 of 80 liter. Dijk en Waard eist dat zakken van 30, 60 en 80 liter erin passen.",
+          "<strong>Papier en karton:</strong> een sleuf van ongeveer 150 tot 180 bij 500 tot 600 millimeter.",
+          "<strong>Glas:</strong> ronde openingen van minimaal 16 centimeter doorsnede (Teylingen).",
+          "<strong>Inspectiedeur:</strong> ongeveer 700 x 400 tot 750 x 450 millimeter.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "De trommelinhoud is een beleidskeuze. Hij bepaalt welke zakken erin passen, en bij diftar per inworp ook hoeveel afval een inworp is.",
+      },
+      { type: "h2", tekst: "De ruimte die lediging vraagt" },
+      {
+        type: "p",
+        tekst:
+          "Of een locatie geschikt is, hangt meer af van de kraanauto dan van de container. De auto moet dichtbij genoeg kunnen staan, de kraan moet vrij kunnen draaien, en er mag niets boven de container hangen.",
+      },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Afstand tot de weg:</strong> maximaal 5 meter in Maassluis, 5,5 meter in Utrecht, 6 meter in Lochem en 7 meter in Rotterdam en Echt-Susteren.",
+          "<strong>Vrije hoogte:</strong> 5 meter boven de container in Rotterdam, 10 meter in Utrecht, 12 meter werkhoogte in Lochem en Echt-Susteren.",
+          "<strong>Opstelruimte:</strong> Lochem vraagt een obstakelvrij vlak van minimaal 12 x 7 meter rond container en voertuig, Echt-Susteren een opstelstrook van 12 x 3,10 meter.",
+          "<strong>Onderdoorrijhoogte op de route:</strong> minimaal 4 meter (Echt-Susteren).",
+        ],
+      },
+      { type: "h2", tekst: "Afstand tot kabels, bomen, gevels en erfgrens" },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Kabels en leidingen:</strong> minimaal 2 meter. Tussen 0,5 en 2 meter alleen na overleg met de netbeheerder.",
+          "<strong>Bomen:</strong> Echt-Susteren houdt de kroonprojectie plus 1,5 meter aan. Utrecht rekent vanaf het hijspunt 9, 7 of 5 meter, afhankelijk van de grootte van de boom.",
+          "<strong>Gevels:</strong> minimaal 3 meter in Maassluis, 5 meter in Lochem, en in Utrecht 5 meter bij nieuwbouw en 3 meter bij bestaande bouw.",
+          "<strong>Erfgrens:</strong> 2 meter.",
+        ],
+      },
+      { type: "h2", tekst: "Meerdere containers op een plek" },
+      {
+        type: "p",
+        tekst:
+          "Bij een verzamelpunt met meerdere containers komt er tussenruimte bij: minimaal 30 centimeter tussen de containers in Echt-Susteren, 45 centimeter tussen de putten in Lochem, met een looppad van 1,20 meter als containers achter elkaar staan. Echt-Susteren rekent per container met 2,5 x 2,5 meter, plus de opstelruimte voor de auto.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Is er te weinig diepte, bijvoorbeeld door kabels of een hoge grondwaterstand? Een semi-ondergrondse container van 5 m³ gaat ongeveer 1,7 meter de grond in en steekt ongeveer 1,1 meter boven het maaiveld uit. Op <a href=\"/semi-ondergrondse-container/\">semi-ondergronds versus ondergronds</a> leest u wanneer dat een goede keuze is.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Hoe diep gaat een ondergrondse container de grond in?",
+            antwoord:
+              "Voor een container van 5 m³ is de put 2,6 tot 2,85 meter hoog. De bouwkuip is iets dieper; in Oss is die 2,9 meter.",
+          },
+          {
+            vraag: "Hoeveel ruimte heeft een ondergrondse container nodig?",
+            antwoord:
+              "De put zelf is ongeveer 1,7 tot 1,95 meter in het vierkant. Echt-Susteren rekent per container met 2,5 x 2,5 meter, plus een opstelplaats voor de kraanauto en vrije ruimte erboven.",
+          },
+          {
+            vraag: "Hoe ver mag een ondergrondse container van de weg staan?",
+            antwoord:
+              "Dat hangt af van het bereik van de kraan en van de eisen van de gemeente. In de gemeentelijke eisen in dit artikel ligt het maximum tussen 5 en 7 meter.",
+          },
+        ],
+      },
+      {
+        type: "bron",
+        tekst:
+          "Bronnen: programma's van eisen en plaatsingscriteria van de gemeenten Oss (plaatsingsinstructie ondergrondse containers), Kampen, Teylingen en Dijk en Waard (aanbestedingsstukken op TenderNed), Lochem (programma van eisen plaatsen ondergrondse afvalcontainers, 2025), Echt-Susteren (beleidsregels ondergrondse containers), Utrecht (locatiebepaling ondergrondse containers), Rotterdam en Maassluis (uitgangspunten plaatsing ondergrondse containers), en de productinformatie van Engels Logistiek. Maten van een concreet product altijd bij de leverancier controleren.",
+      },
+      {
+        type: "cta",
+        kop: "Past een container op uw locatie?",
+        tekst:
+          "B-Advice toetst locaties op ruimte, kabels en leidingen, bomen en de bereikbaarheid voor de inzamelauto, voordat er gegraven wordt.",
+      },
+    ],
+  },
+  {
     slug: "containertuintjes-bijplaatsingen",
     categorie: "Analyse",
     datum: "2026-11-29",
