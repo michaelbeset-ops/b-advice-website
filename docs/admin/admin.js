@@ -17,11 +17,28 @@ function melding(doel, tekst, soort = "fout") {
     : "";
 }
 
-// De Supabase-bibliotheek wordt pas geladen als de configuratie klopt, zodat een
-// storing bij de CDN nooit een leeg scherm oplevert maar een leesbare melding.
+// De Supabase-bibliotheek staat zelf op de site (docs/admin/vendor/), met een
+// vast versienummer. Vroeger kwam hij van een CDN met "@2": dan kon elke nieuwe
+// versie (of een aanval op de CDN) ongezien code draaien in de beheeromgeving.
+// Bijwerken: zie docs/admin/vendor/LEESMIJ.md.
+// Hij wordt pas geladen als de configuratie klopt, zodat een storing nooit een
+// leeg scherm oplevert maar een leesbare melding.
+const SUPABASE_JS = "/admin/vendor/supabase-js-2.120.0.js";
+
+function laadScript(src) {
+  return new Promise((klaar, fout) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = klaar;
+    s.onerror = () => fout(new Error(`Kon ${src} niet laden`));
+    document.head.appendChild(s);
+  });
+}
+
 let createClient;
 try {
-  ({ createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"));
+  await laadScript(SUPABASE_JS);
+  ({ createClient } = window.supabase);
 } catch (e) {
   toon("scherm-login");
   melding("login-melding",

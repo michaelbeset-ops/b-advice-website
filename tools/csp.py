@@ -105,11 +105,11 @@ def beleid(html: str, pad: str) -> str:
     frame_src = ["https://www.youtube.com", "https://www.youtube-nocookie.com"]
     img_src = ["'self'", "data:", "https://img.youtube.com"]
 
-    # De beheeromgeving haalt de Supabase-bibliotheek van een CDN en praat met
-    # het Supabase-project zelf. Alleen die pagina krijgt die uitzondering.
+    # De beheeromgeving praat met het Supabase-project zelf. De bibliotheek
+    # staat op de eigen site (admin/vendor/), dus een CDN hoeft er niet in.
+    # Alleen die pagina krijgt deze uitzondering.
     if pad.startswith("admin/"):
-        script_src.append("https://cdn.jsdelivr.net")
-        connect_src.extend(["https://*.supabase.co", "https://cdn.jsdelivr.net"])
+        connect_src.append("https://*.supabase.co")
         img_src.append("https://*.supabase.co")
 
     return "; ".join([
