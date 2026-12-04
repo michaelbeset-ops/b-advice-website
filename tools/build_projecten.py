@@ -28,6 +28,9 @@ _spec.loader.exec_module(page)
 
 E = lambda t: html.escape(str(t or ""), quote=True)
 
+# JSON-LD-waarden altijd via deze helper; zie page.json_ld.
+J = page.json_ld
+
 
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -86,8 +89,8 @@ def overzicht(projecten):
     pubs = gepubliceerd(projecten)
     url = "/projecten/"
     itemlist = ",\n      ".join(
-        '{"@type":"ListItem","position":%d,"url":"https://b-advice.info/projecten/%s/","name":%s}'
-        % (i + 1, p["slug"], json.dumps(p["naam"], ensure_ascii=False))
+        '{"@type":"ListItem","position":%d,"url":%s,"name":%s}'
+        % (i + 1, J(f"https://b-advice.info/projecten/{p['slug']}/"), J(p["naam"]))
         for i, p in enumerate(pubs)
     )
     head = ""
@@ -208,12 +211,12 @@ def detail(p):
   {{
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": {json.dumps(p['naam'], ensure_ascii=False)},
+    "name": {J(p['naam'])},
     "about": "Ondergrondse inzamelvoorzieningen",
-    "url": "https://b-advice.info{url}",
-    "description": {json.dumps(p.get('samenvatting', ''), ensure_ascii=False)},
+    "url": {J("https://b-advice.info" + url)},
+    "description": {J(p.get('samenvatting', ''))},
     "creator": {{ "@id": "https://b-advice.info/#organisatie" }},
-    "locationCreated": {{ "@type": "Place", "name": {json.dumps(p.get('locatie', ''), ensure_ascii=False)} }}
+    "locationCreated": {{ "@type": "Place", "name": {J(p.get('locatie', ''))} }}
   }}
   </script>"""
 
