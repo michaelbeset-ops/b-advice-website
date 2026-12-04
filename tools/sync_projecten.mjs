@@ -43,33 +43,54 @@ async function haalProjecten({ url, key }) {
   return res.json();
 }
 
-/** Downloadt een afbeelding en zet hem om naar WebP als sharp beschikbaar is. */
-async function haalBeeld(bronUrl, basisnaam) {
-  const res = await fetch(bronUrl);
+// Een slug wordt een bestandsnaam en een map op de website. Hij komt uit de
+// database, dus alleen kleine letters, cijfers en losse streepjes; zo kan een
+// slug als "../../index" nooit buiten de bedoelde map schrijven. Dezelfde regel
+// staat in tools/build_projecten.py en als CHECK in supabase/schema.sql.
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SLUG_MAX = 80;
+const geldigeSlug = (slug) =>
+  typeof slug === "string" && slug.length <= SLUG_MAX && SLUG_RE.test(slug);
+
+// Groter dan dit is geen projectfoto meer; de bucket staat zelf op 10 MB.
+const MAX_BEELD_BYTES = 15 * 1024 * 1024;
+
+/** Pad binnen `map`, of een fout als het er (via ../ of zo) buiten valt. */
+function binnen(map, naam) {
+  const doel = path.resolve(map, naam);
+  if (!doel.startsWith(path.resolve(map) + path.sep)) {
+    throw new Error(`Geweigerd: ${naam} valt buiten ${map}`);
+  }
+  return doel;
+}
+
+/**
+ * Downloadt een afbeelding uit de eigen Supabase-bucket en zet hem om naar
+ * WebP. Alleen URL's uit de publieke map van die bucket worden opgehaald; een
+ * willekeurige URL in de database levert dus geen download van elders op.
+ */
+async function haalBeeld(sharp, bronUrl, basisnaam, mediaPrefix) {
+  let bron;
+  try { bron = new URL(bronUrl); } catch { throw new Error(`ongeldige URL ${bronUrl}`); }
+  // new URL() lost ../ al op, dus de prefix-controle kijkt naar het echte pad.
+  if (!bron.href.startsWith(mediaPrefix)) {
+    throw new Error(`URL valt buiten ${mediaPrefix}: ${bronUrl}`);
+  }
+  const res = await fetch(bron, { redirect: "error" });
   if (!res.ok) throw new Error(`Kon ${bronUrl} niet ophalen (${res.status})`);
   const ruw = Buffer.from(await res.arrayBuffer());
+  if (ruw.length > MAX_BEELD_BYTES) throw new Error(`${bronUrl} is groter dan 15 MB`);
 
-  let sharp = null;
-  try { ({ default: sharp } = await import("sharp")); } catch { /* optioneel */ }
-
-  if (sharp) {
-    const data = await sharp(ruw)
-      .rotate()                                  // EXIF-oriëntatie toepassen
-      .resize({ width: 1600, withoutEnlargement: true })
-      .webp({ quality: 78 })
-      .toBuffer();
-    const meta = await sharp(data).metadata();
-    const naam = `${basisnaam}.webp`;
-    await fs.writeFile(path.join(BEELD_MAP, naam), data);
-    return { url: `/assets/projecten/${naam}`, breedte: meta.width, hoogte: meta.height };
-  }
-
-  // Zonder sharp: origineel overnemen, zodat de sync nooit vastloopt.
-  const ext = (new URL(bronUrl).pathname.split(".").pop() || "jpg").toLowerCase();
-  const naam = `${basisnaam}.${ext}`;
-  await fs.writeFile(path.join(BEELD_MAP, naam), ruw);
-  console.warn(`  let op: sharp ontbreekt, ${naam} is niet naar WebP omgezet`);
-  return { url: `/assets/projecten/${naam}` };
+  const data = await sharp(ruw)
+    .rotate()                                  // EXIF-oriëntatie toepassen
+    .resize({ width: 1600, withoutEnlargement: true })
+    .webp({ quality: 78 })
+    .toBuffer();
+  const meta = await sharp(data).metadata();
+  // Altijd .webp: de extensie komt nooit uit de database.
+  const naam = `${basisnaam}.webp`;
+  await fs.writeFile(binnen(BEELD_MAP, naam), data);
+  return { url: `/assets/projecten/${naam}`, breedte: meta.width, hoogte: meta.height };
 }
 
 async function main() {
@@ -79,6 +100,16 @@ async function main() {
     return;
   }
 
+  // sharp is verplicht: zonder omzetting zou het origineel met een extensie
+  // uit de database op de website komen. Liever een mislukte run.
+  let sharp;
+  try {
+    ({ default: sharp } = await import("sharp"));
+  } catch {
+    throw new Error("sharp ontbreekt. Installeer eerst de afhankelijkheden: npm ci --prefix tools");
+  }
+  const mediaPrefix = `${cfg.url}/storage/v1/object/public/${cfg.bucket}/`;
+
   const rijen = await haalProjecten(cfg);
   console.log(`${rijen.length} gepubliceerd(e) project(en) opgehaald.`);
 
@@ -87,12 +118,18 @@ async function main() {
 
   const projecten = [];
   for (const r of rijen) {
+    if (!geldigeSlug(r.slug)) {
+      console.error(`FOUT: project "${r.naam}" overgeslagen, ongeldige slug ${JSON.stringify(r.slug)} ` +
+        `(alleen a-z, 0-9 en streepjes, max. ${SLUG_MAX} tekens)`);
+      process.exitCode = 1;
+      continue;
+    }
     const afbeeldingen = [];
     const bron = Array.isArray(r.afbeeldingen) ? r.afbeeldingen : [];
     for (const [i, a] of bron.entries()) {
       if (!a?.url) continue;
       try {
-        const beeld = await haalBeeld(a.url, `${r.slug}-${i + 1}`);
+        const beeld = await haalBeeld(sharp, a.url, `${r.slug}-${i + 1}`, mediaPrefix);
         afbeeldingen.push({ ...beeld, alt: a.alt || "", bijschrift: a.bijschrift || "" });
       } catch (e) {
         console.warn(`  afbeelding ${i + 1} van "${r.naam}" overgeslagen: ${e.message}`);
