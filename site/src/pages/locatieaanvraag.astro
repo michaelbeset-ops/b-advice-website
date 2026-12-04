@@ -6,6 +6,7 @@ import Kop from "../components/Kop.astro";
 import Bovenregel from "../components/Bovenregel.astro";
 import LocatieFormulier from "../components/LocatieFormulier.vue";
 import { locatieaanvraag, contact, bedrijf } from "../data/site";
+import { jsonLd } from "../lib/jsonld";
 
 // Een aanvraagformulier is voor Google een contactpagina. De stappen eronder
 // zijn een HowTo: wat er gebeurt nadat iemand het formulier verstuurt.
@@ -116,6 +117,6 @@ const aanvraagSchema = [
   </Kader>
 
   {aanvraagSchema.map((blok) => (
-    <script type="application/ld+json" set:html={JSON.stringify(blok)} is:inline />
+    <script type="application/ld+json" set:html={jsonLd(blok)} is:inline />
   ))}
 </Base>

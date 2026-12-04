@@ -9,6 +9,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import Achtergrond from "../../components/Achtergrond.astro";
 import { diensten, navigatie } from "../../data/site";
 import type { Dienst } from "../../data/site";
+import { jsonLd } from "../../lib/jsonld";
 
 // Statisch gegenereerd: elke dienst wordt bij het bouwen een eigen map met een
 // index.html, dus de bestaande URL's blijven exact hetzelfde.
@@ -122,5 +123,5 @@ const dienstSchema = {
 
   <CtaBand />
 
-  <script type="application/ld+json" set:html={JSON.stringify(dienstSchema)} is:inline />
+  <script type="application/ld+json" set:html={jsonLd(dienstSchema)} is:inline />
 </Base>

@@ -1,0 +1,9 @@
+{
+  "name": "b-advice-tools",
+  "private": true,
+  "description": "Afhankelijkheden voor tools/sync_projecten.mjs (beeldbewerking).",
+  "type": "module",
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

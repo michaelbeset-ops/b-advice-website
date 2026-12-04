@@ -4,6 +4,7 @@ import Kader from "../components/Kader.astro";
 import Kruimels from "../components/Kruimels.astro";
 import ContactFormulier from "../components/ContactFormulier.vue";
 import { contact, bedrijf } from "../data/site";
+import { jsonLd } from "../lib/jsonld";
 
 const gegevens = [
   { label: "E-mail", waarde: bedrijf.email, url: `mailto:${bedrijf.email}` },
@@ -81,5 +82,5 @@ const contactSchema = {
     </div>
   </Kader>
 
-  <script type="application/ld+json" set:html={JSON.stringify(contactSchema)} is:inline />
+  <script type="application/ld+json" set:html={jsonLd(contactSchema)} is:inline />
 </Base>

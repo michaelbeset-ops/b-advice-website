@@ -31,6 +31,24 @@ create table if not exists public.projecten (
 create index if not exists projecten_status_volgorde_idx
   on public.projecten (status, volgorde);
 
+-- De slug wordt een map en een URL op de website (/projecten/<slug>/). Alleen
+-- kleine letters, cijfers en losse streepjes, maximaal 80 tekens. Zo kan een
+-- slug als "../../index" nooit buiten de projectenmap terechtkomen. Dezelfde
+-- regel controleren tools/build_projecten.py en tools/sync_projecten.mjs.
+alter table public.projecten drop constraint if exists projecten_slug_formaat;
+alter table public.projecten add constraint projecten_slug_formaat
+  check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(slug) <= 80) not valid;
+-- "not valid" + losse validatie: staat er al een afwijkende slug in de tabel,
+-- dan geeft dit een waarschuwing in plaats van dat het hele script stopt.
+-- Nieuwe en gewijzigde projecten worden hoe dan ook gecontroleerd.
+do $$
+begin
+  alter table public.projecten validate constraint projecten_slug_formaat;
+exception when check_violation then
+  raise warning 'Er staan projecten met een ongeldige slug in de tabel. Pas die aan '
+                '(alleen a-z, 0-9 en streepjes) en draai dit script opnieuw.';
+end $$;
+
 -- ── 2. Wie is beheerder? ──────────────────────────────────────────────────
 -- Tot nu toe mocht iedere ingelogde gebruiker alles. Dat leunde volledig op
 -- de instelling "Allow new users to sign up": zodra die per ongeluk aanstaat,
@@ -75,6 +93,12 @@ as $$
   select exists (select 1 from public.beheerders where user_id = auth.uid());
 $$;
 
+-- Alleen ingelogde gebruikers hebben deze functie nodig (de policies hieronder
+-- gelden alleen voor "authenticated"). Een functie is standaard voor iedereen
+-- (PUBLIC) uitvoerbaar, dus die rechten gaan eerst weg.
+revoke execute on function public.is_beheerder() from public, anon;
+grant execute on function public.is_beheerder() to authenticated;
+
 -- ── 3. Beveiliging (row level security) ───────────────────────────────────
 alter table public.projecten enable row level security;
 
@@ -83,6 +107,17 @@ drop policy if exists "gepubliceerde projecten zijn openbaar" on public.projecte
 create policy "gepubliceerde projecten zijn openbaar"
   on public.projecten for select
   using (status = 'gepubliceerd');
+
+-- De naam van de opdrachtgever is voor bezoekers alleen zichtbaar als
+-- opdrachtgever_tonen aanstaat. RLS werkt per rij, niet per kolom, dus zonder
+-- deze regels kon iedereen met de openbare anon-sleutel de kolom
+-- opdrachtgever van elk gepubliceerd project opvragen. Daarom mag "anon" alle
+-- kolommen lezen behalve opdrachtgever.
+revoke select on public.projecten from anon;
+grant select (id, slug, naam, opdrachtgever_tonen, locatie, periode, samenvatting,
+              werkzaamheden, resultaten, diensten, afbeeldingen, status, volgorde,
+              aangemaakt_op, bijgewerkt_op)
+  on public.projecten to anon;
 
 -- Beheerders uit de lijst hierboven mogen alles: ook concepten lezen,
 -- toevoegen, wijzigen en verwijderen. Een ingelogde gebruiker die niet in de
@@ -93,15 +128,51 @@ create policy "beheerders mogen alles"
   to authenticated
   using (public.is_beheerder()) with check (public.is_beheerder());
 
--- ── 4. Opslag voor foto's en tekeningen ───────────────────────────────────
-insert into storage.buckets (id, name, public)
-values ('project-media', 'project-media', true)
-on conflict (id) do update set public = true;
+-- Openbare weergave voor de publicatie-workflow (tools/sync_projecten.mjs).
+-- Geeft alleen gepubliceerde projecten, en de opdrachtgever alleen als die
+-- getoond mag worden; anders een lege tekst.
+--
+-- Deze view draait bewust met de rechten van de eigenaar (security_invoker
+-- uit), want anon mag de kolom opdrachtgever zelf niet lezen. De Supabase
+-- Security Advisor meldt dat als "Security Definer View"; dat is hier de
+-- bedoeling. De filter op status staat daarom in de view zelf.
+create or replace view public.projecten_openbaar
+  with (security_invoker = false, security_barrier = true) as
+select id, slug, naam,
+       case when opdrachtgever_tonen then opdrachtgever else '' end as opdrachtgever,
+       opdrachtgever_tonen, locatie, periode, samenvatting, werkzaamheden,
+       resultaten, diensten, afbeeldingen, status, volgorde, bijgewerkt_op
+from public.projecten
+where status = 'gepubliceerd';
 
+-- Supabase geeft nieuwe views standaard alle rechten, ook insert/update. Via
+-- een view met eigenaarsrechten zou dat RLS omzeilen, dus alles eraf en
+-- alleen lezen erop.
+revoke all on public.projecten_openbaar from public, anon, authenticated;
+grant select on public.projecten_openbaar to anon, authenticated;
+
+-- ── 4. Opslag voor foto's en tekeningen ───────────────────────────────────
+-- Maximaal 10 MB per bestand en alleen JPG, PNG of WebP. Daarmee kan de
+-- bucket niet worden gebruikt om willekeurige bestanden (HTML, SVG met
+-- script, archieven) vanaf het Supabase-domein te verspreiden.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('project-media', 'project-media', true, 10485760,
+        array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update
+  set public             = true,
+      file_size_limit    = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+-- Een publieke bucket levert bestanden via hun URL zonder select-policy. Een
+-- select-policy voor iedereen maakte het daarnaast mogelijk de volledige
+-- bestandslijst op te vragen, ook van foto's bij concepten. Alleen beheerders
+-- mogen de lijst zien (nodig voor verwijderen en vervangen).
 drop policy if exists "projectbeeld is openbaar leesbaar" on storage.objects;
-create policy "projectbeeld is openbaar leesbaar"
+drop policy if exists "beheerders mogen beeld bekijken" on storage.objects;
+create policy "beheerders mogen beeld bekijken"
   on storage.objects for select
-  using (bucket_id = 'project-media');
+  to authenticated
+  using (bucket_id = 'project-media' and public.is_beheerder());
 
 drop policy if exists "beheerders mogen beeld uploaden" on storage.objects;
 create policy "beheerders mogen beeld uploaden"
@@ -134,6 +205,8 @@ create policy "beheerders mogen beeld verwijderen"
 -- Zet tot slot registratie van nieuwe gebruikers UIT, zodat niemand zichzelf
 -- een account kan aanmaken:
 --   Authentication → Sign In / Providers → Email → "Allow new users to sign up" uit.
+-- En zet tweestapsverificatie (MFA) aan voor elke beheerder; zie
+-- BEHEEROMGEVING.md, stap 3.
 -- De beheerderslijst is de tweede slot op die deur: staat registratie toch
 -- een keer open, dan levert een zelfgemaakt account nog steeds geen rechten.
 -- ══════════════════════════════════════════════════════════════════════════
