@@ -7,10 +7,24 @@ de enige mogelijkheid. Eén beperking hoort daarbij: frame-ancestors werkt
 alleen als echte header en wordt in een meta-tag genegeerd. Bescherming tegen
 clickjacking zit er dus niet in; dat lukt pas met een proxy als Cloudflare.
 
-De inline scripts krijgen een hash in plaats van 'unsafe-inline'. Een script
-dat een aanvaller in de pagina zou weten te krijgen, wordt daarmee alsnog
-geweigerd. Voor stijl is dat niet haalbaar: de pagina's gebruiken honderden
-style-attributen, en daar bestaat geen werkbare hash-variant voor.
+De inline scripts krijgen een hash in plaats van 'unsafe-inline'. Voor stijl
+is dat niet haalbaar: de pagina's gebruiken honderden style-attributen, en
+daar bestaat geen werkbare hash-variant voor.
+
+Belangrijk: niet elk inline script krijgt een hash. Zou dit script blind alles
+hashen wat in de uiteindelijke HTML staat, dan zet het een script dat een
+aanvaller in een pagina weet te krijgen (bijvoorbeeld via een projectnaam uit
+de beheeromgeving) zelf op de witte lijst. Daarom:
+  - alleen <script data-eigen>-blokken krijgen een hash. Dat attribuut zet je
+    zelf op elk inline script dat bij de site hoort;
+  - JSON-LD (type="application/ld+json") wordt niet uitgevoerd en heeft geen
+    hash nodig;
+  - pagina's onder projecten/ worden opgebouwd uit gegevens uit Supabase en
+    hebben geen eigen inline scripts. Daar krijgt niets een hash;
+  - inline event-handlers (onclick=...) alleen als de code letterlijk in
+    EIGEN_HANDLERS hieronder staat.
+Een inline script zonder data-eigen wordt gemeld en geblokkeerd door de
+browser. Voeg je een nieuw inline script toe, zet er dan data-eigen op.
 
 Draai dit na elke wijziging aan de pagina's onder docs/:  python3 tools/csp.py
 """
@@ -24,10 +38,22 @@ DOCS = ROOT / "docs"
 
 MERK = '<meta http-equiv="Content-Security-Policy"'
 
-# Inline <script>-blokken zonder src. JSON-LD hoort er ook bij: een CSP kijkt
-# naar het element, niet naar wat erin staat.
-SCRIPTS = re.compile(r'<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>', re.S)
+# Inline <script>-blokken zonder src: groep 1 zijn de attributen, groep 2 de inhoud.
+SCRIPTS = re.compile(r'<script(?![^>]*\ssrc=)([^>]*)>(.*?)</script>', re.S)
 HANDLERS = re.compile(r'\son(?:click|error|load|change|submit)="([^"]*)"')
+EIGEN = re.compile(r'\sdata-eigen(?:[\s=>]|$)')
+JSON_LD = re.compile(r'\stype=["\']?application/ld\+json', re.I)
+
+# Pagina's die uit Supabase-gegevens worden opgebouwd. Hier hoort geen enkel
+# inline script te staan, dus hier wordt ook niets op de witte lijst gezet.
+GEGENEREERD_UIT_DATABASE = ("projecten/",)
+
+# De enige inline event-handlers die op de site horen. Staat er een andere
+# in een pagina, dan krijgt die geen hash (en weigert de browser hem).
+EIGEN_HANDLERS = {
+    "window.resetCookieConsent && window.resetCookieConsent()",
+    "this.style.display='none';this.nextElementSibling.style.display='flex';",
+}
 
 
 def hash_van(inhoud: str) -> str:
@@ -35,9 +61,38 @@ def hash_van(inhoud: str) -> str:
     return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
 
 
+def eigen_scripts(html: str, pad: str) -> list[str]:
+    """Inhoud van de inline scripts die bij de site horen (zie de uitleg bovenaan)."""
+    uit = []
+    database = pad.startswith(GEGENEREERD_UIT_DATABASE)
+    for m in SCRIPTS.finditer(html):
+        attrs, inhoud = m.group(1), m.group(2)
+        if not inhoud or JSON_LD.search(attrs):
+            continue
+        if database:
+            print(f"LET OP: inline script in {pad} genegeerd (pagina uit de database "
+                  f"mag geen inline scripts bevatten): {inhoud.strip()[:60]!r}")
+        elif not EIGEN.search(attrs):
+            print(f"LET OP: inline script zonder data-eigen in {pad} krijgt geen hash: "
+                  f"{inhoud.strip()[:60]!r}")
+        else:
+            uit.append(inhoud)
+    return uit
+
+
+def eigen_handlers(html: str, pad: str) -> list[str]:
+    uit = []
+    for m in HANDLERS.finditer(html):
+        if m.group(1) in EIGEN_HANDLERS and not pad.startswith(GEGENEREERD_UIT_DATABASE):
+            uit.append(m.group(1))
+        else:
+            print(f"LET OP: onbekende event-handler in {pad} krijgt geen hash: {m.group(1)[:60]!r}")
+    return uit
+
+
 def beleid(html: str, pad: str) -> str:
-    scripts = dict.fromkeys(hash_van(m.group(1)) for m in SCRIPTS.finditer(html) if m.group(1))
-    handlers = dict.fromkeys(hash_van(m.group(1)) for m in HANDLERS.finditer(html))
+    scripts = dict.fromkeys(hash_van(c) for c in eigen_scripts(html, pad))
+    handlers = dict.fromkeys(hash_van(c) for c in eigen_handlers(html, pad))
 
     script_src = ["'self'", *scripts]
     # Een onclick of onerror in de tag zelf draait niet op een gewone hash; dat
