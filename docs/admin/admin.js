@@ -45,7 +45,8 @@ function slugify(tekst) {
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+    .slice(0, 80)
+    .replace(/-+$/, "");   // na het inkorten geen streepje aan het eind (zie schema.sql)
 }
 
 function esc(t) {
@@ -250,9 +251,11 @@ dropzone.addEventListener("drop", (e) => upload([...e.dataTransfer.files]));
 bestandInput.addEventListener("change", () => { upload([...bestandInput.files]); bestandInput.value = ""; });
 
 const MAX_BYTES = 10 * 1024 * 1024;
+const EXTENSIES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 async function upload(bestanden) {
-  const beelden = bestanden.filter((f) => f.type.startsWith("image/"));
+  // Dezelfde lijst als allowed_mime_types van de bucket in supabase/schema.sql.
+  const beelden = bestanden.filter((f) => f.type in EXTENSIES);
   if (!beelden.length) {
     melding("bewerk-melding", "Alleen afbeeldingen kunnen worden geüpload (JPG, PNG of WebP).");
     return;
@@ -264,8 +267,8 @@ async function upload(bestanden) {
         `“${esc(bestand.name)}” is groter dan 10 MB en is overgeslagen.`, "let-op");
       continue;
     }
-    const naam = `${Date.now()}-${slugify(bestand.name.replace(/\.[^.]+$/, ""))}` +
-                 `.${(bestand.name.split(".").pop() || "jpg").toLowerCase()}`;
+    const naam = `${Date.now()}-${slugify(bestand.name.replace(/\.[^.]+$/, "")) || "beeld"}` +
+                 `.${EXTENSIES[bestand.type]}`;
     dropzone.querySelector("strong").textContent = `Bezig met uploaden: ${bestand.name}…`;
     const { error } = await db.storage.from(BUCKET).upload(naam, bestand, {
       cacheControl: "31536000", upsert: false,

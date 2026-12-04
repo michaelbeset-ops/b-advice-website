@@ -28,13 +28,22 @@ function leesConfig(bron) {
   };
 }
 
+// De view projecten_openbaar (supabase/schema.sql) geeft alleen gepubliceerde
+// projecten en laat de opdrachtgever leeg als die niet getoond mag worden. De
+// tabel zelf geeft de kolom opdrachtgever niet meer aan de anon-sleutel.
+const KOLOMMEN = [
+  "slug", "naam", "opdrachtgever", "opdrachtgever_tonen", "locatie", "periode",
+  "samenvatting", "werkzaamheden", "resultaten", "diensten", "afbeeldingen",
+  "status", "volgorde",
+].join(",");
+
 async function haalProjecten({ url, key }) {
   const query = new URLSearchParams({
-    select: "*",
+    select: KOLOMMEN,
     status: "eq.gepubliceerd",
     order: "volgorde.asc,naam.asc",
   });
-  const res = await fetch(`${url}/rest/v1/projecten?${query}`, {
+  const res = await fetch(`${url}/rest/v1/projecten_openbaar?${query}`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
   });
   if (!res.ok) {
