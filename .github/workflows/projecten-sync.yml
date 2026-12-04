@@ -19,6 +19,8 @@ on:
       - "tools/build_projecten.py"
       - "tools/page.py"
       - "tools/update_nav.py"
+      - "tools/sync_projecten.mjs"
+      - "tools/package-lock.json"
 
 concurrency:
   group: projecten-sync
@@ -31,37 +33,66 @@ jobs:
   publiceren:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # Volledige geschiedenis. Zonder dit haalt de checkout maar één commit
           # op, en dan geeft `git log` voor elk bestand diezelfde commit terug.
           # tools/build_sitemap.py leidt de lastmod daaruit af, dus dan krijgt
           # elke pagina elke dag opnieuw de datum van vandaag.
           fetch-depth: 0
+          # Het schrijftoken blijft niet in .git/config staan. Zo kan geen
+          # enkele stap hieronder (npm, sharp, de generators) ermee pushen;
+          # alleen de laatste stap krijgt het, en alleen voor de push.
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      # Zonder Supabase-gegevens in docs/admin/config.js valt er niets op te
+      # halen. Bij de halfuurlijkse run is er dan niets te doen; bij een push
+      # worden alleen de pagina's opnieuw gegenereerd uit projecten.json.
+      - name: Controleren of Supabase is ingesteld
+        id: config
+        run: |
+          if grep -Eq 'SUPABASE_URL:[[:space:]]*"https://[^"]+"' docs/admin/config.js \
+             && grep -Eq 'SUPABASE_ANON_KEY:[[:space:]]*"[^"]+"' docs/admin/config.js; then
+            echo "supabase=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Supabase is nog niet ingesteld in docs/admin/config.js."
+            echo "supabase=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.config.outputs.supabase == 'true'
         with:
           node-version: "22"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        if: steps.config.outputs.supabase == 'true' || github.event_name != 'schedule'
         with:
           python-version: "3.12"
 
+      # Vaste versie uit tools/package-lock.json. --ignore-scripts: sharp
+      # haalt zijn voorgebouwde libvips via optionele @img-pakketten binnen
+      # en heeft geen installatiescript nodig.
       - name: Beeldbewerking installeren
-        run: npm install --no-save sharp
+        if: steps.config.outputs.supabase == 'true'
+        run: npm ci --ignore-scripts --prefix tools
 
       - name: Projecten ophalen uit Supabase
+        if: steps.config.outputs.supabase == 'true'
         run: node tools/sync_projecten.mjs
 
       - name: Pagina's genereren
+        if: steps.config.outputs.supabase == 'true' || github.event_name != 'schedule'
         run: |
           python3 tools/build_projecten.py
           python3 tools/build_sitemap.py
           # De generators schrijven de pagina's opnieuw, dus de CSP moet er
-          # daarna weer in met de hashes van de nieuwe inline scripts.
+          # daarna weer in met de hashes van de eigen inline scripts.
           python3 tools/csp.py
 
       - name: Wijzigingen vastleggen
+        if: steps.config.outputs.supabase == 'true' || github.event_name != 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "Geen wijzigingen."
@@ -71,4 +102,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Projecten bijgewerkt vanuit de beheeromgeving"
-          git push
+          # Het token alleen hier, alleen voor deze ene push.
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
