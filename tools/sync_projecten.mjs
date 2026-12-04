@@ -144,11 +144,14 @@ async function main() {
         console.warn(`  afbeelding ${i + 1} van "${r.naam}" overgeslagen: ${e.message}`);
       }
     }
+    // docs/data/projecten.json staat openbaar op de website. De naam van de
+    // opdrachtgever komt er alleen in als die getoond mag worden.
+    const tonen = !!r.opdrachtgever_tonen;
     projecten.push({
       slug: r.slug,
       naam: r.naam,
-      opdrachtgever: r.opdrachtgever || "",
-      opdrachtgever_tonen: !!r.opdrachtgever_tonen,
+      opdrachtgever: tonen ? r.opdrachtgever || "" : "",
+      opdrachtgever_tonen: tonen,
       locatie: r.locatie || "",
       periode: r.periode || "",
       status: "gepubliceerd",
