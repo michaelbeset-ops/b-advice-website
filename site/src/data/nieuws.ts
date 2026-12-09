@@ -54,6 +54,186 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "levensduur-ondergrondse-container-vervangen",
+    categorie: "Analyse",
+    datum: "2026-12-09",
+    h1: "Wanneer is een ondergrondse container aan vervanging toe?",
+    lead:
+      "Leeftijd is het makkelijkste criterium en het slechtste. Een container van twintig jaar die het goed doet, hoeft er niet uit; een container van acht jaar die elke maand in storing staat, kost u meer dan vervanging.",
+    samenvatting:
+      "Leeftijd is een slecht criterium voor vervanging van een ondergrondse container. Dit zijn de signalen die wel iets zeggen, en hoe u een vervangingspiek voorkomt.",
+    meta: {
+      titel: "Levensduur ondergrondse container",
+      omschrijving:
+        "Wanneer een ondergrondse afvalcontainer aan vervanging toe is, welke signalen daar wel en niet over gaan, en hoe u een vervangingspiek spreidt.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Een ondergrondse container gaat vijftien tot twintig jaar mee. Dat getal is nuttig om een investeringsplan op te zetten, maar het is geen vervangingscriterium. Wie op leeftijd vervangt, gooit containers weg die nog jaren mee kunnen en houdt containers in dienst die al jaren geld kosten.",
+      },
+      {
+        type: "p",
+        tekst:
+          "De vraag is dus niet hoe oud een container is, maar wat hij u per jaar kost en of hij nog doet waarvoor hij er staat. Dat zijn twee verschillende vragen, en de tweede wordt vaak overgeslagen.",
+      },
+      { type: "h2", tekst: "De signalen die iets zeggen" },
+      {
+        type: "h3", tekst: "De storingsfrequentie loopt op" },
+      {
+        type: "p",
+        tekst:
+          "Dit is het sterkste signaal, en het is meetbaar. Een container die structureel vaker uitvalt, kost u niet alleen de reparatie. Hij kost u ook de ritten die voor niets zijn gemaakt, de meldingen die binnenkomen en de bijplaatsingen die ontstaan terwijl hij buiten gebruik is. Die vervolgkosten staan zelden op dezelfde factuur als de storing, waardoor het probleem kleiner lijkt dan het is.",
+      },
+      {
+        type: "h3", tekst: "Onderdelen zijn niet meer leverbaar" },
+      {
+        type: "p",
+        tekst:
+          "Dit bepaalt het vervangingsmoment vaker dan de staat van de container zelf. Zodra een onderdeel niet meer te krijgen is, is elke storing meteen einde levensduur, ongeacht hoe de rest eruitziet. Dat maakt de vraag naar leverbaarheid een planningsvraag en niet een onderhoudsvraag: u wilt het weten voordat de eerste storing zich voordoet.",
+      },
+      {
+        type: "h3", tekst: "De put zelf vraagt aandacht" },
+      {
+        type: "p",
+        tekst:
+          "De container kan worden vervangen zonder dat de put eruit hoeft, en dat is precies waarom de staat van de put apart moet worden beoordeeld. Een put die water doorlaat of waarvan de constructie is aangetast, maakt een nieuwe container in een oude put een halve oplossing. Dat is een inspectievraag, en het antwoord bepaalt of u een container vervangt of een locatie opnieuw aanlegt.",
+      },
+      {
+        type: "h3", tekst: "Het toegangssysteem loopt uit de ondersteuning" },
+      {
+        type: "p",
+        tekst:
+          "Zit er een pasherkenning op, dan heeft u naast staal en beton ook elektronica en software. Die kennen hun eigen einde levensduur, los van de container. Een systeem dat niet meer wordt ondersteund is een risico dat niet aan de buitenkant te zien is, en het valt zelden samen met het moment dat de container zelf aan vervanging toe is.",
+      },
+      {
+        type: "h3", tekst: "De capaciteit past niet meer bij de omgeving" },
+      {
+        type: "p",
+        tekst:
+          "Dit is het signaal dat het minst met techniek te maken heeft en het vaakst over het hoofd wordt gezien. Is er nieuwbouw bijgekomen, zijn er woningen gesplitst, of is de afvalstroom veranderd door nieuw beleid, dan kan een container die technisch nog prima is toch verkeerd staan of te klein zijn. Dan is vervangen door hetzelfde formaat een gemiste kans.",
+      },
+      {
+        type: "let-op",
+        label: "Let op",
+        tekst:
+          "Deze signalen vervangen een technische inspectie niet. Ze bepalen wel waar u een inspectie als eerste inzet, zodat u niet het hele containerpark hoeft te laten beoordelen om te weten waar het knelt.",
+      },
+      { type: "h2", tekst: "Hoe de vervangingspiek ontstaat" },
+      {
+        type: "p",
+        tekst:
+          "Veel gemeenten hebben hun containerpark in een paar grote slagen aangelegd: een wijk tegelijk, een project tegelijk. Dat was efficiënt bij de aanleg en het is onhandig bij de vervanging, want wat samen is geplaatst, komt samen aan het einde van zijn levensduur.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Het gevolg is een piek die niet in de begroting past. En zodra die piek er is, wordt er uitgesteld, want uitstellen kan altijd nog een jaar. Uitstel maakt de piek niet kleiner maar hoger, en in de tussentijd lopen de storingskosten op bij precies de containers die eruit hadden gemoeten.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Daarom is spreiding geen financiële truc maar het eigenlijke werk. Dat betekent: binnen de groep die aan vervanging toe is de volgorde bepalen op basis van storingen en leverbaarheid, en de rest doelbewust laten staan tot zijn beurt. Dat is de kern van een <a href=\"/diensten/meerjaren-investeringsplan/\">meerjaren investeringsplan</a>.",
+      },
+      {
+        type: "kader",
+        titel: "Wat u per container moet weten om dit te kunnen plannen",
+        inhoud: [
+          {
+            type: "p",
+            tekst:
+              "Zonder deze gegevens is elke vervangingsplanning een schatting op basis van plaatsingsjaar, en dat is precies de planning die de piek veroorzaakt.",
+          },
+          {
+            type: "lijst",
+            items: [
+              "Plaatsingsjaar en uitvoering, en of de container ooit is gereviseerd of verplaatst",
+              "Storingshistorie: hoe vaak, waaraan, en hoe lang hij buiten gebruik was",
+              "Of de onderdelen nog leverbaar zijn, en zo niet: welke",
+              "De staat van de put, los van de staat van de container",
+              "Welk toegangssysteem erop zit en tot wanneer dat wordt ondersteund",
+              "De vulgraad, en of het aantal huishoudens op deze locatie is veranderd",
+            ],
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Dit is dezelfde registratie die u nodig heeft voor een aanbesteding en voor het gesprek met uw inzamelaar. Meer daarover staat bij <a href=\"/diensten/containerregistratie/\">containerregistratie</a> en bij <a href=\"/diensten/beheer-onderhoud/\">beheer en onderhoud</a>.",
+      },
+      { type: "h2", tekst: "Vervangen, reviseren of de locatie opnieuw bekijken" },
+      {
+        type: "p",
+        tekst:
+          "Vervanging is niet één handeling. Zodra u weet wat er aan de hand is, zijn er drie richtingen, en ze kosten niet hetzelfde.",
+      },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "Onderdelen vervangen of reviseren",
+            tekst:
+              "Als de constructie en de put in orde zijn en het probleem in de bewegende delen of de elektronica zit, is dit de goedkoopste route. Zinvol zolang de onderdelen leverbaar blijven; daarna koopt u uitstel en geen oplossing.",
+          },
+          {
+            titel: "De container vervangen, de put behouden",
+            tekst:
+              "De gebruikelijke route bij einde levensduur van de container zelf. Vraagt wel dat de put is beoordeeld en dat de nieuwe container erin past: afmetingen en aansluitingen zijn niet uitwisselbaar tussen alle uitvoeringen.",
+          },
+          {
+            titel: "De locatie opnieuw aanleggen of heroverwegen",
+            tekst:
+              "Nodig als de put niet meer voldoet, en verstandig als de capaciteit of de plek niet meer past bij de omgeving. Dan is het geen vervanging maar een nieuw plaatsingsproject, met de kosten en de doorlooptijd die daarbij horen.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Loopt de derde route en staat er werk aan de straat op de planning, dan is dat het moment om aan te sluiten. Grondwerk en bestrating zijn dan toch al nodig. Wat daarbij komt kijken staat in ons artikel over <a href=\"/nieuws/ondergrondse-container-verplaatsen/\">het verplaatsen van een ondergrondse container</a>, en de maatvoering die bepaalt of een nieuwe container in een bestaande put past staat bij <a href=\"/nieuws/afmetingen-ondergrondse-container/\">afmetingen van een ondergrondse container</a>.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Wat is de levensduur van een ondergrondse container?",
+            antwoord:
+              "Als vuistregel vijftien tot twintig jaar. Dat getal is bruikbaar voor een investeringsplan, maar niet als vervangingscriterium: de storingsfrequentie, de leverbaarheid van onderdelen en de staat van de put zeggen meer over het juiste moment dan de leeftijd.",
+          },
+          {
+            vraag: "Moet de betonput ook worden vervangen?",
+            antwoord:
+              "Niet per definitie. Een container kan in veel gevallen worden vervangen terwijl de put blijft zitten. Dat is wel een inspectievraag: laat water door of aangetast beton eerst beoordelen, want een nieuwe container in een slechte put is een halve oplossing.",
+          },
+          {
+            vraag: "Is reviseren goedkoper dan vervangen?",
+            antwoord:
+              "Op korte termijn vaak wel, en het is zinvol zolang de onderdelen leverbaar zijn en de constructie in orde is. Zodra onderdelen niet meer te krijgen zijn, koopt u met reviseren uitstel in plaats van levensduur.",
+          },
+          {
+            vraag: "Hoe voorkomt u dat alle containers tegelijk aan vervanging toe zijn?",
+            antwoord:
+              "Door binnen de groep die aan het einde van zijn levensduur komt de volgorde te bepalen op storingen en leverbaarheid, en die vervanging bewust over meerdere jaren te spreiden. Dat werkt alleen als u per container weet wat zijn staat is; op plaatsingsjaar plannen is juist de oorzaak van de piek.",
+          },
+          {
+            vraag: "Wat kost het vervangen van een ondergrondse container?",
+            antwoord:
+              "Dat verschilt sterk per route: onderdelen vervangen, de container vervangen met behoud van de put, of de locatie opnieuw aanleggen. De laatste route benadert de kosten van een nieuwe plaatsing. Hoe die posten zich tot elkaar verhouden staat op onze pagina over de kosten van een ondergrondse afvalcontainer.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Vervanging plannen",
+        kop: "Weten welke containers wanneer aan de beurt zijn",
+        tekst:
+          "Wij brengen uw containerpark in beeld en zetten de vervangingen in een planning die over de jaren te dragen is, zodat u niet op leeftijd vervangt en niet door uitstel wordt ingehaald.",
+      },
+    ],
+  },
+  {
     slug: "afmetingen-ondergrondse-container",
     categorie: "Uitleg",
     datum: "2026-11-30",
