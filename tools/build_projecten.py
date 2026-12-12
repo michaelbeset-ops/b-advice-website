@@ -17,6 +17,7 @@ import importlib.util
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -28,10 +29,33 @@ _spec.loader.exec_module(page)
 
 E = lambda t: html.escape(str(t or ""), quote=True)
 
+# JSON-LD-waarden altijd via deze helper; zie page.json_ld.
+J = page.json_ld
+
+
+# Een slug wordt een map onder docs/projecten/ en een stuk van de URL. Hij
+# komt uit de database, dus hij wordt hier streng gecontroleerd: alleen kleine
+# letters, cijfers en losse streepjes. Zo kan een slug als "../../index" of
+# "x/../../admin" nooit buiten docs/projecten/ schrijven. Dezelfde regel staat
+# in tools/sync_projecten.mjs en als CHECK in supabase/schema.sql.
+SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+SLUG_MAX = 80
+
+
+def geldige_slug(slug):
+    return isinstance(slug, str) and len(slug) <= SLUG_MAX and bool(SLUG_RE.fullmatch(slug))
+
 
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    projecten = data.get("projecten", [])
+    projecten = []
+    for p in data.get("projecten", []):
+        if not geldige_slug(p.get("slug")):
+            print(f"FOUT: project {p.get('naam')!r} overgeslagen, ongeldige slug "
+                  f"{p.get('slug')!r} (alleen a-z, 0-9 en streepjes, max. {SLUG_MAX} tekens)",
+                  file=sys.stderr)
+            continue
+        projecten.append(p)
     for p in projecten:
         p.setdefault("status", "concept")
         p.setdefault("diensten", [])
@@ -86,8 +110,8 @@ def overzicht(projecten):
     pubs = gepubliceerd(projecten)
     url = "/projecten/"
     itemlist = ",\n      ".join(
-        '{"@type":"ListItem","position":%d,"url":"https://b-advice.info/projecten/%s/","name":%s}'
-        % (i + 1, p["slug"], json.dumps(p["naam"], ensure_ascii=False))
+        '{"@type":"ListItem","position":%d,"url":%s,"name":%s}'
+        % (i + 1, J(f"https://b-advice.info/projecten/{p['slug']}/"), J(p["naam"]))
         for i, p in enumerate(pubs)
     )
     head = ""
@@ -208,12 +232,12 @@ def detail(p):
   {{
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": {json.dumps(p['naam'], ensure_ascii=False)},
+    "name": {J(p['naam'])},
     "about": "Ondergrondse inzamelvoorzieningen",
-    "url": "https://b-advice.info{url}",
-    "description": {json.dumps(p.get('samenvatting', ''), ensure_ascii=False)},
+    "url": {J("https://b-advice.info" + url)},
+    "description": {J(p.get('samenvatting', ''))},
     "creator": {{ "@id": "https://b-advice.info/#organisatie" }},
-    "locationCreated": {{ "@type": "Place", "name": {json.dumps(p.get('locatie', ''), ensure_ascii=False)} }}
+    "locationCreated": {{ "@type": "Place", "name": {J(p.get('locatie', ''))} }}
   }}
   </script>"""
 
@@ -299,8 +323,13 @@ def main():
     (DOCS / "projecten").mkdir(exist_ok=True)
     (DOCS / "projecten" / "index.html").write_text(overzicht(projecten), encoding="utf-8")
     print("geschreven: docs/projecten/index.html")
+    basis = (DOCS / "projecten").resolve()
     for p in projecten:
         target = DOCS / "projecten" / p["slug"] / "index.html"
+        # Tweede slot naast geldige_slug(): het pad moet echt onder
+        # docs/projecten/ blijven.
+        if not target.resolve().is_relative_to(basis) or target.resolve().parent == basis:
+            raise SystemExit(f"Geweigerd: {target} valt buiten docs/projecten/")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(detail(p), encoding="utf-8")
         merk = "" if p["status"] == "gepubliceerd" else "  (concept, noindex)"

@@ -24,6 +24,21 @@ en het uploaden van foto's. De gratis tier is ruim voldoende.
 Dit maakt de tabel `projecten`, de beveiligingsregels en de opslagmap
 `project-media` aan.
 
+### 2b. Bestaand project bijwerken (beveiligingsupdate december 2026)
+Heb je de database al eerder ingericht? Plak dan ook
+`supabase/2026-12-beveiliging.sql` in de **SQL Editor** en klik **Run**. Doe dit
+vóórdat de publicatie-workflow weer draait. De update:
+
+- staat alleen nog webadressen toe met kleine letters, cijfers en streepjes;
+- maakt de naam van de opdrachtgever onleesbaar voor bezoekers zolang
+  **Naam opdrachtgever tonen** uitstaat (ook via de openbare sleutel);
+- beperkt de fotomap tot JPG, PNG en WebP van maximaal 10 MB, en verbergt de
+  bestandslijst van de fotomap voor iedereen behalve beheerders.
+
+Krijg je de waarschuwing *"Er staan projecten met een ongeldige slug"*, pas dan
+het webadres van dat project aan in de beheeromgeving en draai het bestand
+opnieuw.
+
 ### 3. Een beheerder aanmaken
 1. Ga naar **Authentication** → **Users** → **Add user** → **Create new user**.
 2. Vul het e-mailadres en een wachtwoord in en zet **Auto Confirm User** aan.
@@ -42,6 +57,23 @@ Dit maakt de tabel `projecten`, de beveiligingsregels en de opslagmap
 
    Zo is het uitzetten van registratie niet het enige slot: een zelfgemaakt
    account kan dan nog steeds niets wijzigen.
+5. **Controleer dat registratie echt uitstaat.** Dit is de belangrijkste
+   instelling van de hele beheeromgeving: **Authentication** → **Sign In /
+   Providers** → **Email** → **Allow new users to sign up** moet **uit** staan.
+   Controleer het opnieuw na elke wijziging in de Auth-instellingen.
+6. **Zet tweestapsverificatie (MFA) aan.**
+   - Op je eigen **Supabase-account** (supabase.com → je profiel → **Account
+     preferences** → **Multi-factor authentication**). Wie dat account
+     overneemt, kan alles in de database wijzigen, dus dit is verplicht.
+   - Doe hetzelfde voor het **GitHub-account** met schrijfrechten op deze
+     repository.
+   - Voor de inlog van de beheeromgeving zelf: zet in Supabase onder
+     **Authentication** → **Multi-Factor** de optie **TOTP (Authenticator
+     app)** aan. Let op: de huidige beheeromgeving vraagt nog niet om een
+     tweede stap; dat vraagt een uitbreiding van `docs/admin/admin.js`
+     (aanmelden met een authenticator-app en de beveiligingsregels laten eisen
+     dat die stap is gedaan). Tot die er is, zijn een sterk, uniek wachtwoord
+     en uitgeschakelde registratie het slot op de deur.
 
 ### 4. De website koppelen
 1. Ga in Supabase naar **Project Settings** → **API**.
