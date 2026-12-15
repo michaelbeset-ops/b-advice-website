@@ -31,13 +31,18 @@ for (const rel of bestanden) {
 
   const titel = s.match(/<title>(.*?)<\/title>/s)?.[1] ?? "";
   const omschrijving = s.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  // Een pagina op noindex komt nooit in een zoekresultaat, dus de lengte van
+  // title en description doet er daar niet toe. Ontbreken mogen ze wel niet,
+  // want dan is de pagina ook intern niet te herkennen.
+  const indexeerbaar = !s.includes("noindex");
   if (!titel) meld("geen title");
-  else if (titel.length > 62) meld(`title ${titel.length} tekens (Google kapt af rond 60)`);
-  else if (titel.length < 25) meld(`title kort (${titel.length} tekens)`);
+  else if (indexeerbaar && titel.length > 62)
+    meld(`title ${titel.length} tekens (Google kapt af rond 60)`);
+  else if (indexeerbaar && titel.length < 25) meld(`title kort (${titel.length} tekens)`);
   if (titels.has(titel)) meld(`zelfde title als ${titels.get(titel)}`);
   titels.set(titel, u);
   if (!omschrijving) meld("geen description");
-  else if (omschrijving.length < 110 || omschrijving.length > 165)
+  else if (indexeerbaar && (omschrijving.length < 110 || omschrijving.length > 165))
     meld(`description ${omschrijving.length} tekens (richtlijn 110 tot 165)`);
   if (!s.includes('<link rel="canonical"')) meld("geen canonical");
   if (!s.includes('property="og:image"')) meld("geen og:image");
