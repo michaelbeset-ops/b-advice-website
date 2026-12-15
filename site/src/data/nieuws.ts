@@ -54,6 +54,221 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "bezwaar-containerlocatie-bewoners",
+    categorie: "Analyse",
+    datum: "2026-12-15",
+    h1: "Bezwaar tegen een containerlocatie: wat hout snijdt en wat niet",
+    lead:
+      "Vrijwel elke nieuwe inzamellocatie krijgt bezwaar. Een deel van die bezwaren gaat over iets wat u kunt oplossen, een deel over iets wat u niet kunt oplossen, en het verschil bepaalt of u moet meebewegen of moet uitleggen.",
+    samenvatting:
+      "Welke bezwaren bewoners tegen een containerlocatie indienen, welke daarvan terecht zijn, en wat een locatiebesluit houdbaar maakt.",
+    meta: {
+      titel: "Bezwaar tegen een containerlocatie",
+      omschrijving:
+        "Welke bezwaren bewoners tegen een ondergrondse containerlocatie indienen, wat ervan klopt, en hoe u een locatiebesluit onderbouwt dat standhoudt.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Een container moet ergens staan, en waar hij ook komt, hij komt bij iemand voor de deur. Dat maakt bezwaar geen teken dat er iets fout is gegaan: het is de normale uitkomst van een besluit waarbij het voordeel over de hele straat wordt verdeeld en het nadeel op één punt landt.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Wat wel fout kan gaan, is hoe u ermee omgaat. Bezwaren die over een oplosbaar probleem gaan, worden weggeschreven als weerstand. Bezwaren die nergens over gaan, worden gehonoreerd omdat iemand volhardt. In beide gevallen betaalt u later: de eerste komt terug als klacht, de tweede als precedent.",
+      },
+      { type: "h2", tekst: "De bezwaren die terugkomen" },
+      {
+        type: "h3", tekst: "Stank en ongedierte" },
+      {
+        type: "p",
+        tekst:
+          "Dit is het meestgenoemde bezwaar en het best te adresseren. Een ondergrondse container zit in de grond, waardoor de inhoud koeler blijft dan in een bovengrondse bak, en dat is precies waarom geur bij deze uitvoering beheersbaar is. Beheersbaar is niet vanzelf: het hangt af van de ledigingsfrequentie in de zomer, van reiniging, en van de staat van de afdichting.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Het bezwaar is dus geen reden om de locatie te verplaatsen, maar wel een reden om toe te zeggen wat u in het beheer regelt. Doe die toezegging alleen als u hem waar kunt maken, want een niet-nagekomen toezegging over reiniging is de bron van de klachten van volgend jaar.",
+      },
+      {
+        type: "h3", tekst: "Geluid bij het legen" },
+      {
+        type: "p",
+        tekst:
+          "Dit is een reëel bezwaar, en het gaat bijna nooit over de container. Het gaat over het tijdstip waarop de kraanwagen komt en over de route. Een locatie vlak onder een slaapkamerraam die vroeg in de ochtend wordt geleegd, levert een klacht op die met geen enkele locatiekeuze wordt opgelost, maar wel met een ander ritmoment.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Behandel dit daarom als een afspraak met de inzamelaar en niet als een locatievraag. Kan het tijdstip niet worden aangepast, zeg dat dan ook, in plaats van het bezwaar onbeantwoord te laten.",
+      },
+      {
+        type: "h3", tekst: "Verkeer en veiligheid" },
+      {
+        type: "p",
+        tekst:
+          "Dit is het bezwaar dat het vaakst terecht is en het minst wordt onderzocht. De kraanwagen moet stil kunnen staan, met vrije hoogte boven de container en zonder het zicht op een oversteek of uitrit weg te nemen. Komt dat bezwaar van een bewoner die er elke dag langsrijdt, dan weet die vaak iets wat niet op de tekening staat.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Een bezwaar over verkeersveiligheid hoort daarom altijd naar de werkvoorbereiding terug, en niet naar de communicatieafdeling.",
+      },
+      {
+        type: "h3", tekst: "De waarde van de woning" },
+      {
+        type: "p",
+        tekst:
+          "Dit bezwaar komt vaak voor en is zelden iets waar u in de locatiekeuze mee kunt werken. Het is ook niet het echte punt: wie dit aanvoert, bedoelt in de regel dat de plek er rommelig uit gaat zien. Dat is wél een punt waar u iets aan kunt doen, via de inrichting rondom en via de aanpak van bijplaatsingen.",
+      },
+      {
+        type: "h3", tekst: "Bijplaatsingen" },
+      {
+        type: "p",
+        tekst:
+          "Dit is de vrees die vaak achter alle andere bezwaren zit, en bewoners hebben er gelijk in dat het voorkomt. Het is ook het enige bezwaar waarbij u iets kunt toezeggen dat meetbaar is: hoe vaak de locatie wordt gecontroleerd, hoe snel bijplaatsingen worden opgeruimd, en wat er gebeurt als het een structurele hotspot wordt. Wat daarbij werkt en wat niet, staat op onze pagina over <a href=\"/bijplaatsingen-voorkomen/\">bijplaatsingen voorkomen</a>.",
+      },
+      {
+        type: "h3", tekst: "Waarom hier en niet daar" },
+      {
+        type: "p",
+        tekst:
+          "Dit is geen bezwaar tegen de container maar tegen de verdeling, en het is het bezwaar waarop u het moeilijkst kunt antwoorden zonder voorbereiding. Het is ook het bezwaar dat zich laat beantwoorden met uw eigen criteria: loopafstand, het aantal huishoudens per container, de bereikbaarheid voor de inzamelwagen, de ondergrond en de kabels en leidingen.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Heeft u die criteria vooraf vastgelegd, dan is dit een uitlegbaar besluit. Heeft u ze niet, dan is elke locatie onderhandelbaar en wint degene die het langst volhoudt.",
+      },
+      {
+        type: "let-op",
+        label: "Belangrijk",
+        tekst:
+          "Leg ook vast welke alternatieve locaties u heeft bekeken en waarom die afvielen. Een besluit waarin alleen staat waarom de gekozen plek geschikt is, is zwakker dan een besluit waarin staat waarom de andere plekken dat niet waren.",
+      },
+      { type: "h2", tekst: "Wat een locatiebesluit houdbaar maakt" },
+      {
+        type: "p",
+        tekst:
+          "De procedure kent een fase waarin bewoners hun zienswijze kunnen geven en een fase waarin bezwaar mogelijk is; welke termijnen gelden staat in het besluit zelf. Waar het inhoudelijk op aankomt, is of het dossier de keuze draagt.",
+      },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Criteria die vooraf zijn vastgelegd</strong>, niet achteraf geformuleerd om de gekozen plek te rechtvaardigen.",
+          "<strong>De loopafstand voor de aangewezen huishoudens</strong>, inclusief wat u als maximum hanteert en waarom.",
+          "<strong>De afgewogen alternatieven</strong>, met per alternatief de reden van afvallen: te dicht op kabels, niet bereikbaar voor de kraanwagen, te hoge grondwaterstand, te weinig ruimte.",
+          "<strong>De technische onderbouwing</strong>: wat de KLIC-gegevens lieten zien en wat de ondergrond toelaat.",
+          "<strong>Wat u in het beheer toezegt</strong>: ledigingsfrequentie, reiniging, controle op bijplaatsingen.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Het grootste deel daarvan komt uit het <a href=\"/diensten/locatieonderzoek/\">locatieonderzoek</a>, en de technische kant uit de <a href=\"/klic-melding-containerplaatsing/\">KLIC-melding</a>. Dat is ook de reden dat een locatieonderzoek zich terugverdient: niet omdat het u een plek aanwijst, maar omdat het de onderbouwing oplevert waarmee die plek overeind blijft.",
+      },
+      { type: "h2", tekst: "Meebewegen of vasthouden" },
+      {
+        type: "p",
+        tekst:
+          "Niet elk bezwaar vraagt dezelfde reactie. Deze volgorde voorkomt dat u beide fouten maakt.",
+      },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "Scheid het bezwaar van de locatie",
+            tekst:
+              "Gaat het over geur, geluid, rommel of ledigingstijdstip, dan is het een beheervraag. Die los je op in het beheer en niet door tien meter op te schuiven, want de klacht verhuist mee.",
+          },
+          {
+            titel: "Toets de technische bezwaren opnieuw",
+            tekst:
+              "Verkeersveiligheid, zicht op een uitrit, bereikbaarheid voor de kraanwagen: dit zijn de bezwaren die daadwerkelijk tot een andere plek kunnen leiden. Laat ze nakijken door wie de werkvoorbereiding doet.",
+          },
+          {
+            titel: "Beantwoord het verdelingsbezwaar met uw criteria",
+            tekst:
+              "Leg uit hoe de spreiding tot stand komt en wat er met de alternatieven is gebeurd. Dit is uitleggen, niet onderhandelen, en dat moet ook zo klinken.",
+          },
+          {
+            titel: "Wijk alleen af met een reden die voor de volgende straat ook geldt",
+            tekst:
+              "Verplaatst u een locatie omdat iemand volhardt, dan heeft u een criterium geïntroduceerd dat u bij de volgende locatie niet kunt uitleggen. Wijk af op inhoud, en schrijf op waarom.",
+          },
+          {
+            titel: "Leg de toezeggingen vast bij de locatie",
+            tekst:
+              "Wat u over lediging, reiniging of controle heeft beloofd, hoort bij de locatiegegevens en niet in een mailwisseling. Anders is het volgend jaar niemand meer bekend.",
+          },
+        ],
+      },
+      {
+        type: "kader",
+        titel: "Wanneer u bewoners betrekt, bepaalt wat het oplevert",
+        inhoud: [
+          {
+            type: "p",
+            tekst:
+              "Participatie nadat de locatie vastligt, levert bezwaar op. Participatie voordat er iets ligt, levert geen bruikbaar antwoord op, want bewoners hebben dan niets om op te reageren. Wat wel werkt, is het moment ertussen: een voorstel met varianten en de criteria erbij, zodat het gesprek over de afweging gaat en niet over het besluit.",
+          },
+          {
+            type: "lijst",
+            items: [
+              "Laat zien welke plekken zijn bekeken, niet alleen welke het is geworden",
+              "Vertel wat vastligt (dat er een container komt) en wat niet (welke plek precies)",
+              "Vraag naar wat bewoners weten en u niet: schoolroutes, parkeerdruk, waar het nu al misgaat",
+              "Kom terug met wat u met de reacties heeft gedaan, ook bij de reacties die u niet overneemt",
+            ],
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Hoe wij dat traject inrichten staat bij <a href=\"/diensten/bewonersparticipatie/\">bewonersparticipatie</a>. Leidt het bezwaar wél tot een andere plek, dan is het goed om te weten wat dat kost: dat staat in ons artikel over <a href=\"/nieuws/ondergrondse-container-verplaatsen/\">het verplaatsen van een ondergrondse container</a>.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Kun je bezwaar maken tegen een ondergrondse container voor je deur?",
+            antwoord:
+              "Ja. Bij de aanwijzing van een inzamellocatie is er een moment waarop bewoners een zienswijze kunnen indienen en daarna een moment voor bezwaar. Welke termijnen gelden en waar u het indient, staat in het besluit zelf.",
+          },
+          {
+            vraag: "Welk bezwaar tegen een containerlocatie maakt kans?",
+            antwoord:
+              "Bezwaren die raken aan de technische geschiktheid van de plek: verkeersveiligheid, zicht op een uitrit of oversteek, bereikbaarheid voor de inzamelwagen, of iets in de ondergrond dat niet is meegewogen. Bezwaren over geur, geluid of rommel wijzen meestal op iets dat in het beheer hoort te worden opgelost, niet op een verkeerde locatie.",
+          },
+          {
+            vraag: "Geeft een ondergrondse container stankoverlast?",
+            antwoord:
+              "Doordat de container in de grond zit, blijft de inhoud koeler dan in een bovengrondse bak, waardoor geur beter beheersbaar is. Beheersbaar is niet vanzelfsprekend: het vraagt voldoende ledigingsfrequentie in de zomer, periodieke reiniging en een afdichting die in orde is.",
+          },
+          {
+            vraag: "Hoe onderbouwt u een locatiebesluit dat standhoudt?",
+            antwoord:
+              "Met criteria die vooraf zijn vastgelegd, een onderbouwde loopafstand, en vooral met de alternatieven die u heeft bekeken en de reden waarom die afvielen. Een besluit dat alleen uitlegt waarom de gekozen plek deugt, is zwakker dan een besluit dat laat zien waarom de andere plekken dat niet deden.",
+          },
+          {
+            vraag: "Moet u de locatie verplaatsen als bewoners blijven protesteren?",
+            antwoord:
+              "Alleen als het bezwaar inhoudelijk hout snijdt. Wijkt u af omdat iemand volhardt, dan introduceert u een criterium dat u bij de volgende locatie niet kunt uitleggen, en dan is elke plek in de gemeente onderhandelbaar geworden.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Locatiebesluit onderbouwen",
+        kop: "Een locatie die de bezwaarfase doorstaat",
+        tekst:
+          "Wij onderzoeken de locaties, leggen de afweging en de afgevallen alternatieven vast, en leveren de onderbouwing waarmee uw besluit uitlegbaar is aan bewoners en aan de raad.",
+      },
+    ],
+  },
+  {
     slug: "levensduur-ondergrondse-container-vervangen",
     categorie: "Analyse",
     datum: "2026-12-09",
@@ -245,7 +460,7 @@ export const artikelen: Artikel[] = [
     meta: {
       titel: "Afmetingen ondergrondse container: put en ruimte",
       omschrijving:
-        "Afmetingen van een ondergrondse container van 5 m³: put, bouwkuip, inwerpopening en de ruimte voor lediging, kabels, bomen en gevels. Met bandbreedtes uit gemeentelijke eisen.",
+        "Afmetingen van een ondergrondse container van 5 m³: de put, de bouwkuip, de inwerpopening en de ruimte die lediging, kabels, bomen en gevels vragen.",
     },
     blokken: [
       {
