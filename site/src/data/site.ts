@@ -1850,8 +1850,8 @@ export const binnenkortPaginas = [
     meta: {
       titel: "Producten ondergrondse containers | B-Advice",
       omschrijving:
-        "Overzicht van ondergrondse containers en inzamelmiddelen die B-Advice " +
-        "levert en plaatst voor gemeenten en afvalverwerkers in Nederland.",
+        "Inzamelmiddelen waarmee B-Advice werkt bij projecten voor gemeenten " +
+        "en afvalverwerkers. B-Advice levert zelf geen containers.",
     },
     h1: "Producten",
     intro: "Ondergrondse containers en inzamelmiddelen.",
