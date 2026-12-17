@@ -54,6 +54,192 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "inschrijvingen-lopen-uiteen-aanbesteding-containers",
+    categorie: "Analyse",
+    datum: "2026-12-19",
+    h1: "Waarom inschrijvingen zo ver uiteenlopen bij containerprojecten",
+    lead:
+      "Komen er op dezelfde uitvraag inschrijvingen binnen die ver uit elkaar liggen, dan is dat zelden de markt. Het is bijna altijd onzekerheid in de uitvraag die elke inschrijver anders heeft ingeschat.",
+    samenvatting:
+      "Grote verschillen tussen inschrijvingen komen zelden door de markt en bijna altijd door onzekerheid in de uitvraag. Dit zijn de posten die het vaakst openblijven.",
+    meta: {
+      titel: "Inschrijvingen die ver uiteenlopen",
+      omschrijving:
+        "Waarom inschrijvingen op een containerproject ver uiteenlopen, welke posten in de uitvraag het vaakst openblijven, en hoe u dat vooraf dichttimmert.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Een aanbesteding waarop de inschrijvingen dicht bij elkaar liggen, is een aanbesteding waarin iedereen hetzelfde heeft gelezen. Liggen ze ver uit elkaar, dan hebben de inschrijvers niet dezelfde opdracht geprijsd, ook al hebben ze dezelfde stukken gekregen.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat is geen reden om de hoogste inschrijver te wantrouwen. Het is een reden om terug te kijken naar wat u heeft uitgevraagd, want een inschrijver kan maar twee dingen doen met onzekerheid: hij beprijst haar, of hij laat haar weg en haalt haar later terug via meerwerk. De eerste lijkt duur en de tweede goedkoop, en achteraf is het omgekeerd.",
+      },
+      { type: "h2", tekst: "De posten die het vaakst openblijven" },
+      {
+        type: "h3", tekst: "De aantallen en de types" },
+      {
+        type: "p",
+        tekst:
+          "Dit is de grootste. Een uitvraag met een geschat aantal containers, of met types die niet eenduidig vastliggen, dwingt elke inschrijver tot een eigen aanname. Zodra de aantallen hard zijn, verdwijnt die marge uit de prijs. Dat is de reden dat een registratie van het bestaande containerpark zich in de aanbesteding terugverdient en niet alleen in het beheer.",
+      },
+      {
+        type: "h3", tekst: "Wie het risico van kabels en leidingen draagt" },
+      {
+        type: "p",
+        tekst:
+          "Dit is de post waar het bij uitvoering het vaakst misgaat. Staat er niet duidelijk wie het risico draagt als er op een locatie iets blijkt te liggen dat verlegd moet worden, dan prijst de ene inschrijver dat risico in en de andere niet. Dat verklaart op zichzelf al een groot deel van het verschil.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Wat de KLIC-gegevens laten zien, hoort daarom bij de uitvraag en niet pas bij de uitvoering. Wat die melding inhoudt staat op onze pagina over de <a href=\"/klic-melding-containerplaatsing/\">KLIC-melding bij containerplaatsing</a>.",
+      },
+      {
+        type: "h3", tekst: "De ondergrond en de grondwaterstand" },
+      {
+        type: "p",
+        tekst:
+          "Of er bemaling nodig is, bepaalt per locatie een flink deel van de kosten. Blijft dat open, dan rekent de voorzichtige inschrijver met bemaling op meer locaties dan nodig en de scherpe met minder. U vergelijkt dan twee verschillende projecten.",
+      },
+      {
+        type: "h3", tekst: "Verkeersmaatregelen en bereikbaarheid" },
+      {
+        type: "p",
+        tekst:
+          "Een locatie in een drukke winkelstraat met beperkte venstertijden is een ander werk dan dezelfde container in een woonwijk, ook al staat er in het bestek hetzelfde. Benoem per locatie wat de bereikbaarheid is en wie de verkeersmaatregelen regelt, anders doet iedereen daar zijn eigen aanname over.",
+      },
+      {
+        type: "h3", tekst: "De netaansluiting" },
+      {
+        type: "p",
+        tekst:
+          "Zit er toegangscontrole op, dan is de vraag wie de aansluiting aanvraagt en wat er gebeurt als de netbeheerder er lang over doet. Dit is zelden een groot bedrag en vaak wel de reden dat een project maanden stil ligt, dus de vraag is niet alleen wie het betaalt maar ook wie het risico op vertraging draagt.",
+      },
+      {
+        type: "h3", tekst: "De afbakening van het straatwerk" },
+      {
+        type: "p",
+        tekst:
+          "Tot hoever moet de bestrating worden hersteld, en in welk materiaal? Dit is de klassieke bron van discussie bij oplevering, omdat de aannemer het smal leest en de gemeente het breed bedoelt.",
+      },
+      {
+        type: "let-op",
+        label: "Let op",
+        tekst:
+          "Een uitvraag met veel open posten levert niet alleen hogere prijzen op, maar ook inschrijvingen die u niet eerlijk naast elkaar kunt leggen. Dat is het echte probleem: u kiest dan niet de beste aanbieding, maar de aanbieding met de meest optimistische aannames.",
+      },
+      { type: "h2", tekst: "Wat u vooraf kunt dichttimmeren" },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "Maak de aantallen en types hard",
+            tekst:
+              "Geen schattingen, maar een lijst per locatie met type, capaciteit en toegangsregime. Dit is het verschil tussen een prijs en een inschatting.",
+          },
+          {
+            titel: "Lever de locatiegegevens mee",
+            tekst:
+              "Wat er over de ondergrond, de grondwaterstand en de kabels en leidingen bekend is, hoort bij de stukken. Wat u niet deelt, wordt beprijsd als risico.",
+          },
+          {
+            titel: "Wijs de risico's expliciet toe",
+            tekst:
+              "Benoem per onderwerp wie het draagt: verleggingen, bemaling, vertraging bij de netaansluiting, archeologie. Stilzwijgen is geen verdeling maar een uitnodiging tot meerwerk.",
+          },
+          {
+            titel: "Beschrijf de oplevering en de documentatie",
+            tekst:
+              "Wat moet er bij oplevering worden aangeleverd, in welke vorm, en wat gebeurt er pas daarna? Dit bepaalt of u na afloop een werkend containerpark heeft of een map met losse gegevens.",
+          },
+          {
+            titel: "Weeg op meer dan prijs",
+            tekst:
+              "Levensduur, onderhoudbaarheid, leverbaarheid van onderdelen en reactietijd bij storing bepalen de kosten over vijftien tot twintig jaar. Gunnen op laagste prijs bij een onduidelijke uitvraag is de duurste combinatie die er is.",
+          },
+        ],
+      },
+      {
+        type: "kader",
+        titel: "Waarom dit bij de registratie begint",
+        inhoud: [
+          {
+            type: "p",
+            tekst:
+              "Alles wat hierboven staat, komt neer op één ding: wat u weet, hoeft de inschrijver niet te gokken. Die gegevens verzamelt u niet in de weken voor een aanbesteding, want dan is het te laat en wordt het alsnog een schatting.",
+          },
+          {
+            type: "lijst",
+            items: [
+              "Per locatie: type, capaciteit, bouwjaar en toegangsregime",
+              "De staat van container en put, apart vastgelegd",
+              "Wat er bekend is over ondergrond, grondwater en kabels en leidingen",
+              "De bereikbaarheid voor de inzamelwagen en eventuele venstertijden",
+              "Welke locaties in de planperiode aan vervanging toe zijn",
+            ],
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat is dezelfde basis als voor de vervangingsplanning. Hoe die samenhangt staat bij <a href=\"/diensten/containerregistratie/\">containerregistratie</a> en in ons artikel over <a href=\"/nieuws/levensduur-ondergrondse-container-vervangen/\">de levensduur en het vervangingsmoment</a>.",
+      },
+      { type: "h2", tekst: "Als de inschrijvingen al binnen zijn" },
+      {
+        type: "p",
+        tekst:
+          "Liggen de bedragen ver uit elkaar, kijk dan niet als eerste naar de hoogste maar naar de laagste. De vraag is welke aannames daaronder zitten en of die houdbaar zijn. Een inschrijving die uitgaat van geen enkele verlegging, geen bemaling en een vlotte netaansluiting, is geen scherpe prijs maar een optimistisch scenario waarvan u het verschil later betaalt.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Komt u er op die manier niet uit, dan is het eerlijker om de uitvraag te verduidelijken en opnieuw te vragen dan om te gunnen op een prijs die niemand kan waarmaken. Dat kost tijd en het is goedkoper dan een project dat tijdens de uitvoering wordt heronderhandeld.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Waarom lopen inschrijvingen op een containerproject zo ver uiteen?",
+            antwoord:
+              "Meestal doordat de uitvraag posten openlaat waar elke inschrijver een eigen aanname over moet doen: de aantallen en types, wie het risico van kabels en leidingen draagt, of bemaling nodig is, en wie de netaansluiting en de verkeersmaatregelen regelt. Elke open post wordt óf beprijsd óf weggelaten, en dat levert verschillende bedragen op voor hetzelfde werk.",
+          },
+          {
+            vraag: "Wat hoort er in de uitvraag aan locatiegegevens?",
+            antwoord:
+              "Wat u weet over de ondergrond, de grondwaterstand, de kabels en leidingen en de bereikbaarheid per locatie. Wat u niet deelt, wordt als risico beprijsd, dus het achterhouden van onzekerheid maakt de aanbieding niet goedkoper maar duurder.",
+          },
+          {
+            vraag: "Is gunnen op laagste prijs verstandig?",
+            antwoord:
+              "Alleen bij een uitvraag die weinig aan de verbeelding overlaat. Is de uitvraag onduidelijk, dan gunt u aan degene met de meest optimistische aannames, en komt het verschil terug als meerwerk. Weeg daarnaast levensduur, onderhoudbaarheid, leverbaarheid van onderdelen en reactietijd bij storing mee.",
+          },
+          {
+            vraag: "Wat doet u met een inschrijving die veel lager is dan de rest?",
+            antwoord:
+              "Onderzoek welke aannames eronder zitten voordat u blij bent. Gaat die inschrijving uit van geen verleggingen, geen bemaling en een vlotte netaansluiting, dan is het geen scherpe prijs maar een scenario waarvan u het verschil later alsnog betaalt.",
+          },
+          {
+            vraag: "Moet u een aanbesteding opnieuw doen als de prijzen te ver uiteenlopen?",
+            antwoord:
+              "Dat kan verstandiger zijn dan gunnen op een bedrag dat niemand kan waarmaken. Een verduidelijkte uitvraag kost tijd, maar minder dan een project dat tijdens de uitvoering wordt heronderhandeld.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Aanbesteding voorbereiden",
+        kop: "Een uitvraag waarop iedereen hetzelfde prijst",
+        tekst:
+          "Wij bereiden de uitvraag voor op basis van harde locatiegegevens en wijzen de risico's expliciet toe, zodat de inschrijvingen vergelijkbaar zijn en het verschil niet tijdens de uitvoering alsnog opduikt.",
+      },
+    ],
+  },
+  {
     slug: "container-opknappen-of-vervangen",
     categorie: "Analyse",
     datum: "2026-12-17",
