@@ -54,6 +54,165 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "container-opknappen-of-vervangen",
+    categorie: "Analyse",
+    datum: "2026-12-17",
+    h1: "Een versleten container opknappen of vervangen?",
+    lead:
+      "Bij een container die op is, gaat de discussie meestal over de container. De kosten zitten ergens anders: in het straatwerk eromheen. Dat verschuift de afweging, bijna altijd in dezelfde richting.",
+    samenvatting:
+      "Wanneer refurbishment van een ondergrondse container goedkoper is dan vervangen, wat opknappen wel en niet oplost, en waarom het straatwerk de afweging bepaalt.",
+    meta: {
+      titel: "Container opknappen of vervangen",
+      omschrijving:
+        "Wanneer het opknappen van een ondergrondse container verstandiger is dan vervangen, wat refurbishment wel en niet oplost, en wat het straatwerk daarin bepaalt.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Een ondergrondse container die aan het eind van zijn eerste leven is, hoeft niet per se vervangen te worden. Bekleding kan worden vernieuwd, het mechanisme kan worden gereviseerd, onderdelen kunnen worden vervangen en waar nodig kan de container worden bijgewerkt naar de actuele veiligheidsstandaarden.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Of dat verstandig is, hangt minder af van de container dan van wat eromheen ligt. Bij vervanging komt namelijk het straatwerk terug op de rekening: ontgraven, bestrating opnemen, herstellen, verkeersmaatregelen. Bij opknappen grotendeels niet. Dat verschil is meestal groter dan het verschil tussen een opgeknapte en een nieuwe container.",
+      },
+      { type: "h2", tekst: "Wat opknappen wel oplost" },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Slijtage aan het mechanisme.</strong> Het deel dat het vaakst stuk gaat, is ook het deel dat zich het beste laat reviseren.",
+          "<strong>De aanblik.</strong> Nieuwe bekleding maakt van een container die er verwaarloosd uitziet weer een plek waar iemand op let, en dat werkt door in de bijplaatsingen.",
+          "<strong>Versleten onderdelen.</strong> Zolang ze leverbaar zijn, is vervangen van onderdelen de goedkoopste ingreep die er is.",
+          "<strong>Achterstand op veiligheid.</strong> Een container uit een eerdere generatie kan op onderdelen worden bijgewerkt, zonder dat de hele locatie opnieuw hoeft.",
+        ],
+      },
+      { type: "h2", tekst: "Wat opknappen niet oplost" },
+      {
+        type: "lijst",
+        items: [
+          "<strong>Een put die niet meer voldoet.</strong> Laat de put water door of is het beton aangetast, dan is een opgeknapte container in die put een halve oplossing. Dit is de belangrijkste vraag en hij gaat niet over de container.",
+          "<strong>Onderdelen die niet meer leverbaar zijn.</strong> Dan koopt u met reviseren uitstel in plaats van levensduur: de eerstvolgende storing is alsnog einde verhaal.",
+          "<strong>Een capaciteit die niet meer past.</strong> Is er nieuwbouw bijgekomen of is de afvalstroom veranderd, dan knapt u een container op die te klein is.",
+          "<strong>Een locatie die verkeerd ligt.</strong> Staat de container op een plek die niet werkt, dan is opknappen de duurste manier om dat probleem te houden.",
+          "<strong>Een toegangssysteem dat uit de ondersteuning loopt.</strong> Elektronica heeft een eigen einde levensduur, los van het staal eromheen.",
+        ],
+      },
+      {
+        type: "let-op",
+        label: "Belangrijk",
+        tekst:
+          "Laat de staat van de put altijd apart beoordelen van de staat van de container. Die twee slijten niet gelijk op, en de put bepaalt of u een container vervangt of een locatie opnieuw aanlegt. Dat is het verschil tussen een onderhoudspost en een civiel project.",
+      },
+      { type: "h2", tekst: "Hoe u de keuze maakt" },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "Beoordeel eerst de put, dan de container",
+            tekst:
+              "Is de put in orde, dan zijn opknappen en vervangen allebei reële opties en gaat het om geld. Is de put dat niet, dan vervalt opknappen en is de vraag of u deze locatie überhaupt op deze plek wilt houden.",
+          },
+          {
+            titel: "Check de leverbaarheid van de onderdelen",
+            tekst:
+              "Dit bepaalt of refurbishment levensduur oplevert of alleen uitstel. Weet het voordat u kiest, niet bij de eerstvolgende storing.",
+          },
+          {
+            titel: "Toets de capaciteit aan de huidige omgeving",
+            tekst:
+              "Aantal huishoudens, vulgraad, veranderingen in het inzamelbeleid. Past de maat niet meer, dan is dit het moment om dat recht te zetten, en niet over tien jaar.",
+          },
+          {
+            titel: "Kijk of er straatwerk op de planning staat",
+            tekst:
+              "Komt er binnen afzienbare tijd een herinrichting, dan kantelt de afweging: dan is het civiele werk toch al nodig en wordt vervangen opeens veel goedkoper. Is die er niet, dan weegt opknappen zwaarder.",
+          },
+          {
+            titel: "Tel de uitval mee, niet alleen de reparatie",
+            tekst:
+              "Een container die regelmatig buiten gebruik is, kost u ook ritten voor niets, meldingen en bijplaatsingen. Die posten staan op andere facturen en daardoor lijkt doormodderen goedkoper dan het is.",
+          },
+        ],
+      },
+      {
+        type: "kader",
+        titel: "Waarom dit per container verschilt en niet per bouwjaar",
+        inhoud: [
+          {
+            type: "p",
+            tekst:
+              "Twee containers uit hetzelfde jaar in dezelfde gemeente kunnen in totaal verschillende staat zijn, omdat ze niet dezelfde belasting hebben gehad. Een container bij een hoogbouwflat maakt per jaar een veelvoud aan ledigingen door van een container in een straat met eengezinswoningen.",
+          },
+          {
+            type: "lijst",
+            items: [
+              "Hoe vaak deze container is geleegd, niet hoe oud hij is",
+              "Hoe vaak hij in storing stond, en waaraan",
+              "Of hij eerder is gereviseerd, en wat er toen is gedaan",
+              "De staat van de put, apart vastgelegd",
+              "Of de onderdelen nog leverbaar zijn",
+            ],
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat is dezelfde registratie waarmee u de vervangingsplanning spreidt. Hoe dat samenhangt staat in ons artikel over <a href=\"/nieuws/levensduur-ondergrondse-container-vervangen/\">de levensduur en het vervangingsmoment</a>, en de vastlegging zelf bij <a href=\"/diensten/containerregistratie/\">containerregistratie</a>.",
+      },
+      { type: "h2", tekst: "Waarom de keuze vaak te laat wordt gemaakt" },
+      {
+        type: "p",
+        tekst:
+          "Refurbishment is een route die alleen openstaat zolang de container nog te redden is. Wordt er doorgereden tot de container het echt begeeft, dan is vervangen de enige overgebleven optie, en dan vaak met spoed: buiten de begroting, zonder aan te sluiten op straatwerk dat toch al gepland stond, en met een locatie die ondertussen buiten gebruik is.",
+      },
+      {
+        type: "p",
+        tekst:
+          "De winst zit dus niet in de ingreep maar in het moment. Wie per container weet hoe het ervoor staat, kan opknappen inplannen in het jaar dat het nog kan. Dat is wat een <a href=\"/diensten/meerjaren-investeringsplan/\">meerjaren investeringsplan</a> en <a href=\"/diensten/beheer-onderhoud/\">beheer en onderhoud</a> samen opleveren: niet alleen weten wat er stuk is, maar op tijd weten wat bijna stuk is.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Wat is refurbishment van een ondergrondse container?",
+            antwoord:
+              "Het opknappen van een bestaande container in plaats van hem vervangen: nieuwe bekleding, een mechanische revisie, vervanging van versleten onderdelen en waar gewenst een bijwerking naar de actuele veiligheidsstandaarden.",
+          },
+          {
+            vraag: "Is opknappen goedkoper dan vervangen?",
+            antwoord:
+              "Meestal wel, maar het verschil zit minder in de container dan in het straatwerk. Bij vervanging komen ontgraven, bestrating en verkeersmaatregelen terug op de rekening; bij opknappen grotendeels niet. Staat er toch al een herinrichting gepland, dan kantelt die rekensom richting vervangen.",
+          },
+          {
+            vraag: "Moet de container uit de put om opgeknapt te worden?",
+            antwoord:
+              "Wat er aan de container zelf moet gebeuren bepaalt of dat nodig is en of het op locatie kan. De put blijft in beide gevallen zitten, en dat is precies waarom deze route het straatwerk uitspaart.",
+          },
+          {
+            vraag: "Wanneer is opknappen geen goede keuze?",
+            antwoord:
+              "Als de put niet meer voldoet, als onderdelen niet meer leverbaar zijn, als de capaciteit niet meer bij de omgeving past, of als de locatie zelf niet werkt. In die gevallen houdt u met opknappen een probleem in stand dat u juist bij vervanging kunt oplossen.",
+          },
+          {
+            vraag: "Kan het toegangssysteem bij een opknapbeurt mee?",
+            antwoord:
+              "Het passysteem heeft een eigen levensduur, los van de container. Neem het daarom als aparte vraag mee: een opgeknapte container met elektronica die niet meer wordt ondersteund, levert binnen afzienbare tijd alsnog een storing op die niet te verhelpen is.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Onderhoud en refurbishment",
+        kop: "Weten wat nog te redden is en wat niet",
+        tekst:
+          "Wij beoordelen de staat van container en put apart, en zetten per locatie op een rij of opknappen, onderdelen vervangen of vervangen de verstandigste route is.",
+      },
+    ],
+  },
+  {
     slug: "bezwaar-containerlocatie-bewoners",
     categorie: "Analyse",
     datum: "2026-12-15",
