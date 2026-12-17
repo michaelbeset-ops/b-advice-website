@@ -1,0 +1,91 @@
+---
+/**
+ * Verborgen instructiepagina voor B-Organized: container vervangen en de oude
+ * container direct naar een andere locatie zetten.
+ *
+ * Bedoeld voor collega's van B-Advice en de gemeente. De link staat in het
+ * nieuwsbericht in B-Organized en in de mail. Daarom staat hij op noindex,
+ * hangt hij nergens in het menu, de footer of het nieuwsoverzicht, en is hij
+ * in astro.config.mjs uit de sitemap gefilterd. Let op, verborgen is niet
+ * beveiligd. Wie de link heeft, kan hem openen.
+ *
+ * Video vervangen: zet het nieuwe bestand in public/assets/instructies/
+ * (mp4, H.264, liggend 16:9) en pas hieronder `video` en `poster` aan.
+ */
+import Base from "../../layouts/Base.astro";
+import Kader from "../../components/Kader.astro";
+import Kop from "../../components/Kop.astro";
+
+const video = "/assets/instructies/b-organized-vervangen-naar-locatie.mp4";
+const poster = "/assets/instructies/b-organized-vervangen-naar-locatie-poster.webp";
+
+const stappen = [
+  "Open de gemeente en daarin de container die op een locatie staat.",
+  "Klik rechts op Vervangen. Het venster Container vervangen opent met drie stappen.",
+  "Stap 1. Klik op de tegel Naar een andere locatie, typ een deel van de naam van de nieuwe locatie en klik de locatie aan. Met Andere kiezen pas je de keuze aan.",
+  "Stap 2. Laat Ja, nieuwe container aan staan als er een nieuwe container voor in de plaats komt.",
+  "Stap 3. Controleer de datum en vul bij Reden bijvoorbeeld Gewisseld in.",
+  "Lees de groene samenvatting onderaan. Daar staat in één zin wat er gaat gebeuren. Klik daarna op Verder naar nieuwe container.",
+];
+---
+
+<Base
+  titel="Instructie B-Organized: oude container direct naar een andere locatie | B-Advice"
+  omschrijving="Korte instructievideo voor B-Organized. Bij het vervangen van een container zet je de oude container nu ook direct op een andere locatie."
+  nietIndexeren
+>
+  <section class="bg-paper-2">
+    <Kader als="div" id="inhoud" klasse="pt-8 pb-14 sm:pt-12 lg:pt-16 lg:pb-24">
+      <p class="text-sm font-semibold uppercase tracking-wide text-ink-4">Instructie B-Organized</p>
+      <Kop
+        als="h1"
+        tekst="Oude container direct naar een andere locatie"
+        accent="andere locatie"
+        klasse="mt-2 text-2xl font-extrabold text-ink lg:text-3xl"
+      />
+      <p class="mt-3 max-w-[60ch] text-lg font-medium text-ink-2">
+        Bij het vervangen kon de oude container alleen naar een depot of worden afgevoerd. In één minuut zie je hoe je hem nu ook direct op een andere locatie zet.
+      </p>
+
+      <div class="mt-8 rounded-[1.25rem] bg-ink p-1.5 shadow-[0_24px_64px_rgb(18_33_26/0.22)] sm:p-2">
+        <video
+          src={video}
+          poster={poster}
+          controls
+          playsinline
+          preload="metadata"
+          width="1920"
+          height="1080"
+          class="block aspect-video w-full rounded-[1rem] bg-ink"
+        >
+          <a href={video}>Bekijk de video</a>
+        </video>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-x-16">
+        <div>
+          <h2 class="font-display text-xl font-bold text-ink">De stappen</h2>
+          <ol class="mt-4 grid gap-3">
+            {
+              stappen.map((stap, i) => (
+                <li class="flex items-start gap-3 text-base text-ink-2">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                    {i + 1}
+                  </span>
+                  {stap}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div class="rounded-kaart border border-line bg-wit p-5">
+          <h2 class="font-display text-base font-bold text-ink">Zo kom je hier</h2>
+          <p class="mt-2 text-base text-ink-2">Dashboard → gemeente → locatie → container → Vervangen</p>
+          <p class="mt-4 text-sm text-ink-4">
+            Alles wordt bijgehouden. Op de container zie je bij Reis waar hij is geweest, en op de locatie onder Containergeschiedenis welke containers er hebben gestaan.
+          </p>
+        </div>
+      </div>
+    </Kader>
+  </section>
+</Base>
