@@ -10,12 +10,16 @@ lopen.
 Draaien:  python3 tools/build_kruimels.py
 """
 import html
-import json
+import importlib.util
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
+
+_spec = importlib.util.spec_from_file_location("page", ROOT / "tools" / "page.py")
+page = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(page)
 BASIS = "https://b-advice.info"
 
 # Vaste namen voor de tussenniveaus en voor pagina's waarvan de H1 te lang is.
@@ -89,8 +93,10 @@ def kruimel_html(pad):
 
 def schema_html(pad):
     items = ",\n    ".join(
-        '{"@type":"ListItem","position":%d,"name":%s,"item":"%s%s"}'
-        % (i + 1, json.dumps(naam, ensure_ascii=False), BASIS, link)
+        # De naam komt uit de H1 (na html.unescape) en kan dus uit de
+        # beheeromgeving komen; json_ld voorkomt dat hij het scriptblok sluit.
+        '{"@type":"ListItem","position":%d,"name":%s,"item":%s}'
+        % (i + 1, page.json_ld(naam), page.json_ld(BASIS + link))
         for i, (naam, link) in enumerate(pad))
     return ('  <script type="application/ld+json">\n  {\n'
             '    "@context": "https://schema.org",\n'

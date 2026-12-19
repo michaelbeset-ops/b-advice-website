@@ -7,6 +7,7 @@
  * verzinnen zou hier een fout in de gegevens van het bedrijf zetten.
  */
 import { bedrijf } from "../data/site";
+import { jsonLd } from "../lib/jsonld";
 
 const gegevens = {
   "@context": "https://schema.org",
@@ -75,4 +76,4 @@ const gegevens = {
   ],
 };
 ---
-<script type="application/ld+json" set:html={JSON.stringify(gegevens)} />
+<script type="application/ld+json" set:html={jsonLd(gegevens)} />

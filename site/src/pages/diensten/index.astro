@@ -5,6 +5,7 @@ import Kruimels from "../../components/Kruimels.astro";
 import Bovenregel from "../../components/Bovenregel.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { diensten, navigatie, dienstenPagina, home } from "../../data/site";
+import { jsonLd } from "../../lib/jsonld";
 
 // Eén bron voor de volgorde: het menu. Een nieuwe dienst verschijnt daarmee
 // vanzelf in de navigatie, de footer en op deze pagina tegelijk.
@@ -84,5 +85,5 @@ const lijstSchema = {
 
   <CtaBand />
 
-  <script type="application/ld+json" set:html={JSON.stringify(lijstSchema)} is:inline />
+  <script type="application/ld+json" set:html={jsonLd(lijstSchema)} is:inline />
 </Base>

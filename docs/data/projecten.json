@@ -5,8 +5,8 @@
     {
       "slug": "hoogbouw-op-orde-dordrecht",
       "naam": "Hoogbouw op Orde",
-      "opdrachtgever": "Gemeente Dordrecht",
-      "opdrachtgever_tonen": true,
+      "opdrachtgever": "",
+      "opdrachtgever_tonen": false,
       "locatie": "Dordrecht",
       "periode": "",
       "status": "concept",
