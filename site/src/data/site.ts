@@ -672,6 +672,7 @@ export const diensten: readonly Dienst[] = [
       { type: "p", tekst: "Refurbishment is het alternatief voor vervangen. Nieuwe bekleding, een mechanische revisie en waar gewenst een update naar de actuele veiligheidsstandaarden leveren een container op die weer meekan, zonder de kosten en het straatwerk van een nieuwe plaatsing." },
     ],
     verwant: [
+      { label: "Container kapot of in storing", url: "/container-reparatie-storing/" },
       { label: "Containerregistratie", url: "/diensten/containerregistratie/" },
       { label: "Toegangscontrole en milieupassen", url: "/toegangscontrole-milieupas/" },
       { label: "B-Organized: containerbeheer", url: "/b-organized/" },
@@ -971,6 +972,172 @@ export interface TekstPagina {
 }
 
 export const tekstPaginas: readonly TekstPagina[] = [
+  {
+    slug: "container-reparatie-storing",
+    verwant: [
+      { label: "Beheer, onderhoud en refurbish", url: "/diensten/beheer-onderhoud/" },
+      { label: "Containerregistratie", url: "/diensten/containerregistratie/" },
+      { label: "Meerjaren Investeringsplan", url: "/diensten/meerjaren-investeringsplan/" },
+      { label: "Opknappen of vervangen", url: "/nieuws/container-opknappen-of-vervangen/" },
+    ],
+    h1: "Ondergrondse container kapot of in storing: wat nu?",
+    intro:
+      "De storingen die het vaakst voorkomen, wat u direct moet regelen bij uitval, en wanneer reparatie, onderdelenvervanging of refurbishment de juiste route is.",
+    meta: {
+      titel: "Reparatie ondergrondse container",
+      omschrijving:
+        "Veelvoorkomende storingen aan ondergrondse containers, wat u bij uitval regelt, en wanneer reparatie, revisie of refurbishment de juiste route is.",
+    },
+    faq: [
+      {
+        vraag: "Wie repareert een ondergrondse afvalcontainer?",
+        antwoord:
+          "B-Advice verzorgt inspecties, reiniging, reparatie en onderdelenvervanging aan ondergrondse inzamelmiddelen, en ook complete refurbishment van verouderde containers. Welke route passend is, hangt af van de storing en van de staat van container en put.",
+      },
+      {
+        vraag: "Mijn ondergrondse container gaat niet open. Wat kan dat zijn?",
+        antwoord:
+          "Zit er een pasherkenning op, dan is de eerste vraag of het aan het passysteem ligt of aan het mechanisme. Een systeem dat geen enkele pas meer accepteert wijst eerder op de voeding of de elektronica; gaat het om één pas, dan zit het in de registratie. Blokkeert de klep of trommel zelf, dan is het mechanisch.",
+      },
+      {
+        vraag: "Hoe snel moet een storing worden verholpen?",
+        antwoord:
+          "Sneller dan de technische urgentie doet vermoeden. Een container die buiten gebruik is, levert binnen een paar dagen voorspelbaar afval ernaast op, en dat opruimen kost meer dan de reparatie. Leg daarom vast welke reactietijd u van uw onderhoudspartij verwacht.",
+      },
+      {
+        vraag: "Wat is het verschil tussen reparatie en refurbishment?",
+        antwoord:
+          "Reparatie verhelpt één concreet mankement. Refurbishment pakt de container in zijn geheel aan: nieuwe bekleding, een mechanische revisie en waar gewenst een bijwerking naar de actuele veiligheidsstandaarden. Het eerste is onderhoud, het tweede is een alternatief voor vervanging.",
+      },
+      {
+        vraag: "Kan een storing ook aan de put liggen?",
+        antwoord:
+          "Ja, en dat wordt vaak te laat onderzocht. Water in de put of aangetast beton geeft problemen die zich als een containerstoring aandienen. Laat de staat van de put daarom apart beoordelen van die van de container; die twee slijten niet gelijk op.",
+      },
+    ],
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Een ondergrondse container is een machine in de openbare ruimte. Het hefsysteem, de inwerpzuil, de vulgraadmeting en het passysteem slijten, en dat gebeurt grotendeels buiten het zicht. Een beginnend mankement is onder het maaiveld niet te zien, en daardoor komt het meestal pas in beeld op het moment dat de container al uit is gevallen.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat maakt uitval duurder dan de reparatie zelf. Een container die niet opengaat of vol zit, levert voorspelbaar afval ernaast op. Dat moet worden opgeruimd, het geeft ergernis in de buurt, en het beeld van een verwaarloosde plek nodigt uit om er nog meer bij te zetten.",
+      },
+      { type: "h2", tekst: "De storingen die het vaakst voorkomen" },
+      {
+        type: "tabel",
+        koppen: ["Wat u ziet", "Waar het meestal aan ligt", "Welke route"],
+        rijen: [
+          [
+            "De container gaat niet open",
+            "Het passysteem of de voeding, of het mechanisme van klep of trommel",
+            "Eerst uitsluiten of het elektronisch of mechanisch is",
+          ],
+          [
+            "De container is vol terwijl hij net geleegd zou zijn",
+            "Een rit die niet is uitgevoerd, of een vulgraadmeting die niet klopt",
+            "Controleren bij de inzamelaar voordat u de container laat nakijken",
+          ],
+          [
+            "De trommel draait zwaar of blijft steken",
+            "Slijtage in het mechanisme of vervuiling",
+            "Reiniging en mechanische revisie",
+          ],
+          [
+            "Er staat water in de put",
+            "De put zelf, niet de container",
+            "De put apart laten beoordelen",
+          ],
+          [
+            "Geur, vooral in de zomer",
+            "Ledigingsfrequentie, reiniging of een afdichting die niet meer sluit",
+            "Beheervraag, meestal geen reparatie",
+          ],
+          [
+            "Vandalisme of een opengebroken zuil",
+            "Externe schade",
+            "Reparatie of onderdelenvervanging",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "De eerste twee zijn de meest voorkomende meldingen en allebei het makkelijkst verkeerd te diagnosticeren. Een melding dat een container niet opengaat, hoeft niets met de container te maken te hebben, en een volle container hoeft geen capaciteitsprobleem te zijn. Daarom loont het om de klacht uit te vragen voordat er iemand op pad gaat.",
+      },
+      { type: "h2", tekst: "Wat u bij uitval als eerste regelt" },
+      {
+        type: "ul",
+        items: [
+          "Zorg dat de locatie zichtbaar buiten gebruik is, zodat bewoners weten dat het niet aan hen ligt en waar zij wel terechtkunnen.",
+          "Plan de opruiming van bijplaatsingen zolang de container uit is. Dit is de post die oploopt, niet de reparatie.",
+          "Noteer de storing bij de locatie, niet alleen in de werkbon. Pas bij een derde keer dezelfde storing wordt zichtbaar dat dit geen incident meer is.",
+          "Stem af met de inzamelaar of de locatie tijdelijk uit de route moet, zodat er geen ritten voor niets worden gereden.",
+        ],
+      },
+      { type: "h2", tekst: "Reparatie, onderdelen, revisie of refurbishment" },
+      {
+        type: "p",
+        tekst:
+          "Dit zijn geen synoniemen, en het verschil bepaalt wat u opschiet met de ingreep.",
+      },
+      {
+        type: "tabel",
+        koppen: ["Route", "Wanneer passend", "Wat het oplevert"],
+        rijen: [
+          [
+            "Reparatie",
+            "Eén concreet mankement, verder in orde",
+            "De container doet het weer; de levensduur verandert niet",
+          ],
+          [
+            "Onderdelen vervangen",
+            "Versleten delen, zolang ze leverbaar zijn",
+            "De goedkoopste ingreep die er is, mits op tijd",
+          ],
+          [
+            "Mechanische revisie",
+            "Het hefsysteem of de trommel loopt op zijn eind",
+            "Het deel dat het vaakst stuk gaat, is weer op orde",
+          ],
+          [
+            "Refurbishment",
+            "De container is in zijn geheel toe aan een opknapbeurt",
+            "Een container die weer meekan, zonder het straatwerk van een nieuwe plaatsing",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Bij alle vier geldt dezelfde voorwaarde vooraf: zijn de onderdelen nog leverbaar en voldoet de put nog? Is het antwoord op een van beide nee, dan is de vraag niet meer welke reparatie het wordt maar of deze locatie opnieuw moet worden aangelegd. Die afweging staat uitgewerkt in ons artikel over <a href=\"/nieuws/container-opknappen-of-vervangen/\">opknappen of vervangen</a>.",
+      },
+      { type: "h2", tekst: "Van losse storingen naar een onderhoudsregime" },
+      {
+        type: "p",
+        tekst:
+          "Zolang u per melding handelt, betaalt u elke keer de duurste variant: een rit voor één container, een diagnose ter plekke, en de bijplaatsingen die in de tussentijd zijn ontstaan. Periodieke inspectie haalt slijtage naar boven voordat de container uitvalt, en dat is waar het geld zit.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Leg per container vast welke storingen zich hebben voorgedaan en wanneer, zodat terugkerende problemen zichtbaar worden.",
+          "Spreek een reactietijd af die past bij wat uitval u kost, niet bij wat technisch acceptabel is.",
+          "Combineer onderhoud per gebied in plaats van per melding, zodat er niet voor één container wordt uitgereden.",
+          "Beoordeel container en put apart, en leg beide staten vast.",
+          "Gebruik die gegevens voor de vervangingsplanning, zodat opknappen nog een optie is wanneer het moment daar is.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Wat wij daarin verzorgen staat op de pagina over <a href=\"/diensten/beheer-onderhoud/\">beheer, onderhoud en refurbish</a>. De vastlegging per locatie loopt via <a href=\"/diensten/containerregistratie/\">containerregistratie</a>, en de doorvertaling naar budget via het <a href=\"/diensten/meerjaren-investeringsplan/\">meerjaren investeringsplan</a>.",
+      },
+    ],
+  },
   {
     slug: "semi-ondergrondse-container",
     verwant: [
