@@ -1284,6 +1284,11 @@ export const tekstPaginas: readonly TekstPagina[] = [
           "Kabels en leidingen. Een locatie die op tekening prima lijkt, kan in werkelijkheid vol liggen, en verleggen kost tijd en geld die zelden in de eerste raming zitten.",
       },
       {
+        vraag: "Wat als de grond op de locatie verontreinigd is?",
+        antwoord:
+          "Dan mag de grond die bij het graven vrijkomt niet zomaar worden hergebruikt en moet hij naar een erkende verwerker. Dat is een aparte kostenpost, die vaak pas bij het graven aan het licht komt. Een bodemonderzoek op de locatie laat vooraf zien of dit speelt.",
+      },
+      {
         vraag: "Wat kost een ondergrondse container in beheer?",
         antwoord:
           "Over een levensduur van vijftien tot twintig jaar zijn lediging, onderhoud, keuring, reiniging, storingen en het opruimen van bijplaatsingen samen vaak een grotere post dan de aanleg zelf.",
@@ -1299,6 +1304,7 @@ export const tekstPaginas: readonly TekstPagina[] = [
       { label: "Meerjaren Investeringsplan", url: "/diensten/meerjaren-investeringsplan/" },
       { label: "Aanbesteding en bestek", url: "/diensten/aanbesteding/" },
       { label: "Locatieonderzoek", url: "/diensten/locatieonderzoek/" },
+      { label: "Afmetingen van een ondergrondse container", url: "/nieuws/afmetingen-ondergrondse-container/" },
     ],
     h1: "Kosten van een ondergrondse afvalcontainer",
     intro:
@@ -1327,6 +1333,7 @@ export const tekstPaginas: readonly TekstPagina[] = [
           ["Container en betonput", "Type, inhoud, fractie, uitvoering van de zuil en de inworpopening"],
           ["Grondwerk en bestrating", "Grondsoort, grondwaterstand, benodigde bemaling, herstel van de verharding"],
           ["Kabels en leidingen", "Of er iets verlegd moet worden; dit is de grootste bron van verrassingen"],
+          ["Vrijkomende grond", "Of de uitgegraven grond schoon is of als verontreinigde grond apart moet worden afgevoerd"],
           ["Netaansluiting", "Alleen nodig bij toegangscontrole, sensoren of verlichting; doorlooptijd bepaalt de planning"],
           ["Verkeersmaatregelen", "Binnenstedelijk en op drukke wegen aanzienlijk zwaarder dan in een woonwijk"],
           ["Vergunning en procedure", "Inclusief de tijd voor bezwaar en participatie"],
@@ -1336,7 +1343,12 @@ export const tekstPaginas: readonly TekstPagina[] = [
       {
         type: "p",
         tekst:
-          "De post die het vaakst wordt onderschat is die van kabels en leidingen. Een locatie die op tekening prima lijkt, kan in de praktijk vol liggen, en verleggen kost tijd én geld die zelden in de eerste raming zitten. Dat is precies waarom het onderzoek naar de ondergrond vooraf hoort en niet tijdens de uitvoering.",
+          "De post die het vaakst wordt onderschat is die van kabels en leidingen. Een locatie die op tekening prima lijkt, kan in de praktijk vol liggen, en verleggen kost tijd én geld die zelden in de eerste raming zitten. Dat is precies waarom het onderzoek naar de ondergrond vooraf hoort en niet tijdens de uitvoering. Hoe u dat aanpakt, staat op onze pagina over <a href=\"/klic-melding-containerplaatsing/\">de KLIC-melding en kabels en leidingen</a>.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Een tweede post die pas bij het graven zichtbaar wordt, is de grond zelf. Voor de put van een ondergrondse container komt een flinke hoeveelheid grond vrij; hoeveel precies, hangt af van de bouwkuip (zie <a href=\"/nieuws/afmetingen-ondergrondse-container/\">de afmetingen van een ondergrondse container</a>). Is die grond verontreinigd, dan mag hij niet zomaar terug of elders worden toegepast en moet hij naar een erkende verwerker. Dat is duurder dan schone grond afvoeren. Een bodemonderzoek op de locatie, vóór de keuze definitief is, voorkomt dat dit pas tijdens de uitvoering blijkt.",
       },
       { type: "h2", tekst: "De posten daarna" },
       {
@@ -1352,7 +1364,7 @@ export const tekstPaginas: readonly TekstPagina[] = [
           "Reiniging en herstel van schade of vandalisme.",
           "Storingen: hoe vaker een container hapert, hoe meer meldingen en bijplaatsingen.",
           "Opruimen van bijplaatsingen, wat op probleemlocaties een structurele post wordt.",
-          "Vervanging aan het eind van de levensduur, inclusief het grondwerk van toen.",
+          "Vervanging aan het eind van de levensduur, inclusief het grondwerk van toen. Wanneer dat moment komt, leest u in <a href=\"/nieuws/levensduur-ondergrondse-container-vervangen/\">de levensduur van een ondergrondse container</a>.",
         ],
       },
       { type: "h2", tekst: "Waarom een prijs per container misleidt" },
@@ -1370,7 +1382,7 @@ export const tekstPaginas: readonly TekstPagina[] = [
       {
         type: "ul",
         items: [
-          "Onderzoek de ondergrond voordat de locatie definitief wordt, niet erna.",
+          "Onderzoek de ondergrond voordat de locatie definitief wordt, niet erna: kabels en leidingen én de kwaliteit van de grond.",
           "Vraag de netaansluiting aan zodra een locatie waarschijnlijk is; die doorlooptijd haalt u nergens anders in.",
           "Dimensioneer op het aantal huishoudens en het werkelijke aanbod, niet op het aantal beschikbare plekken.",
           "Laat een raming de exploitatiekosten meenemen, niet alleen de aanleg.",
