@@ -257,7 +257,7 @@ export const artikelen: Artikel[] = [
       {
         type: "p",
         tekst:
-          "Een ondergrondse container die aan het eind van zijn eerste leven is, hoeft niet per se vervangen te worden. Bekleding kan worden vernieuwd, het mechanisme kan worden gereviseerd, onderdelen kunnen worden vervangen en waar nodig kan de container worden bijgewerkt naar de actuele veiligheidsstandaarden.",
+          "Een ondergrondse container die aan het eind van zijn eerste leven is, hoeft niet per se vervangen te worden. Bekleding kan worden vernieuwd, het mechanisme kan worden gereviseerd, onderdelen kunnen worden vervangen en waar nodig kan de container worden bijgewerkt naar de actuele veiligheidsstandaarden. Gaat het om \u00e9\u00e9n concreet mankement, kijk dan eerst bij <a href=\"/container-reparatie-storing/\">container kapot of in storing</a>.",
       },
       {
         type: "p",
