@@ -731,7 +731,7 @@ export const diensten: readonly Dienst[] = [
     actie: "Bespreek uw project met B-Advice",
     soort: "Advies afvalinzameling",
     blokken: [
-      { type: "p", tekst: "ot het selecteren van de juiste inzamelmiddelen voor elke locatie. B-Advice begeleidt gemeentes bij het opzetten en verbeteren van hun afvalinzamelingsinfrastructuur." },
+      { type: "p", tekst: "Van wijkanalyse en routeoptimalisatie tot het selecteren van de juiste inzamelmiddelen voor elke locatie. B-Advice begeleidt gemeentes bij het opzetten en verbeteren van hun afvalinzamelingsinfrastructuur." },
       { type: "p", tekst: "Wij analyseren uw huidige situatie en stellen een verbeterplan op dat aansluit bij uw doelstellingen op het gebied van afvalscheiding, kosten en klanttevredenheid. Met onze ervaring bij 40+ gemeentes brengen wij bewezen methodieken naar uw project." },
       { type: "h2", tekst: "Wat wij bieden" },
       { type: "ul", items: [
