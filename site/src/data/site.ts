@@ -648,28 +648,36 @@ export const diensten: readonly Dienst[] = [
   },
   {
     slug: "beheer-onderhoud",
-    h1: "Beheer, onderhoud & refurbish",
-    intro: "Preventief en correctief onderhoud verlengt de levensduur van uw inzamelmiddelen aanzienlijk en bespaart vervangingskosten.",
+    h1: "Beheer, onderhoud en refurbishment",
+    intro: "Inspectie, reiniging, reparatie en complete refurbishment van ondergrondse inzamelmiddelen, zodat uitval wordt voorkomen in plaats van achteraf opgelost.",
     meta: {
-      titel: "Beheer & onderhoud ondergrondse containers | B-Advice",
-      omschrijving: "B-Advice beheert en onderhoudt ondergrondse containers. Preventief onderhoud, refurbish en storingsdienst voor een betrouwbaar containerpark.",
+      titel: "Onderhoud, reparatie en refurbishment | B-Advice",
+      omschrijving: "B-Advice verzorgt inspectie, reiniging, reparatie en complete refurbishment van ondergrondse containers, en brengt de staat van container en put apart in beeld.",
     },
     actie: "Bespreek uw project met B-Advice",
     soort: "Beheer en onderhoud inzamelmiddelen",
     blokken: [
-      { type: "p", tekst: "Wij verzorgen reguliere inspecties, reinigingen en reparaties, maar ook complete refurbishment van verouderde containers." },
-      { type: "p", tekst: "Na refurbishment presteren containers als nieuw: nieuwe bekleding, mechanische revisie en indien gewenst een update naar de nieuwste veiligheidsstandaarden. Dit is een duurzame en kostenefficiënte keuze voor gemeentes met grote containerparken." },
-      { type: "h2", tekst: "Onderhoud en refurbishment" },
+      { type: "p", tekst: "Een ondergrondse container is een machine in de openbare ruimte. Het hefsysteem, de inwerpzuil, de vulgraadmeting en het passysteem slijten, en dat gebeurt grotendeels buiten het zicht: onder het maaiveld is een beginnend mankement niet te zien. Daardoor komt het meestal pas in beeld op het moment dat de container al is uitgevallen." },
+      { type: "p", tekst: "Wij verzorgen het onderhoud dat dat voorkomt, en de reparatie en refurbishment als het zover is. Welke ingreep passend is, hangt af van de storing en van de staat van container en put. Die twee beoordelen wij apart, want ze slijten niet gelijk op." },
+      { type: "h2", tekst: "Reparatie en storingen" },
+      { type: "p", tekst: "Bij uitval telt snelheid zwaarder dan de technische urgentie doet vermoeden. Een container die niet opengaat of vol zit, levert binnen een paar dagen voorspelbaar afval ernaast op. Dat opruimen kost meer dan de reparatie, het geeft ergernis in de buurt, en het beeld van een verwaarloosde plek nodigt uit om er nog meer bij te zetten." },
+      { type: "p", tekst: "Niet elke melding is trouwens een storing. Een melding dat de container niet opengaat kan aan het passysteem liggen in plaats van aan het mechanisme, en een volle container kan een gemiste rit zijn. Welke klachten waar meestal aan liggen, staat op onze pagina over <a href=\"/container-reparatie-storing/\">een container die kapot is of in storing staat</a>." },
+      { type: "h2", tekst: "Refurbishment als alternatief voor vervangen" },
+      { type: "p", tekst: "Bij refurbishment pakken wij de container in zijn geheel aan: nieuwe bekleding, een mechanische revisie en waar gewenst een bijwerking naar de actuele veiligheidsstandaarden. Het resultaat is een container die weer jaren meekan, zonder de kosten en het straatwerk van een nieuwe plaatsing." },
+      { type: "p", tekst: "Dat laatste is waar de winst zit. Bij vervanging komen ontgraven, bestrating en verkeersmaatregelen terug op de rekening, bij refurbishment grotendeels niet, en dat verschil is meestal groter dan het verschil tussen een opgeknapte en een nieuwe container. Wanneer die afweging kantelt, leest u in ons artikel over <a href=\"/nieuws/container-opknappen-of-vervangen/\">opknappen of vervangen</a>." },
+      { type: "p", tekst: "Refurbishment is wel een route die alleen openstaat zolang de container nog te redden is en de onderdelen nog leverbaar zijn. Wordt er doorgereden tot hij het echt begeeft, dan is vervangen de enige overgebleven optie, meestal met spoed en buiten de begroting." },
+      { type: "h2", tekst: "Wat wij verzorgen" },
       { type: "ul", items: [
-        "Periodieke inspecties en reinigingen",
-        "Reparaties en vervanging van onderdelen",
+        "Periodieke inspectie en reiniging",
+        "Reparatie en vervanging van onderdelen",
         "Complete mechanische revisie",
-        "Update naar actuele veiligheidsstandaarden",
+        "Refurbishment, inclusief nieuwe bekleding",
+        "Bijwerking naar de actuele veiligheidsstandaarden",
+        "Beoordeling van de staat van de put, apart van de container",
       ] },
-      { type: "h2", tekst: "Waarom onderhoud zich terugverdient" },
-      { type: "p", tekst: "Een ondergrondse container is een machine in de openbare ruimte. Het hefsysteem, de inworpzuil en de vulgraadmeting slijten, en dat gebeurt buiten het zicht: onder het maaiveld is een beginnend mankement niet te zien. Periodieke inspectie haalt die slijtage naar boven voordat de container uitvalt." },
-      { type: "p", tekst: "Uitval kost meer dan de reparatie. Een container die niet opengaat of vol zit, levert voorspelbaar afval ernaast op. Dat moet opgeruimd worden, het geeft ergernis in de buurt en het beeld van een verwaarloosde plek nodigt uit om er nog meer bij te zetten." },
-      { type: "p", tekst: "Refurbishment is het alternatief voor vervangen. Nieuwe bekleding, een mechanische revisie en waar gewenst een update naar de actuele veiligheidsstandaarden leveren een container op die weer meekan, zonder de kosten en het straatwerk van een nieuwe plaatsing." },
+      { type: "h2", tekst: "Van losse meldingen naar een onderhoudsregime" },
+      { type: "p", tekst: "Wie per melding handelt, betaalt elke keer de duurste variant: een rit voor één container, een diagnose ter plekke en de bijplaatsingen die in de tussentijd zijn ontstaan. Periodieke inspectie haalt slijtage naar boven voordat de container uitvalt, en legt tegelijk vast hoe het containerpark ervoor staat." },
+      { type: "p", tekst: "Die vastlegging is ook de basis voor de vervangingsplanning: wie per container weet wat de staat is, kan refurbishment inplannen in het jaar dat het nog kan. Dat loopt via <a href=\"/diensten/containerregistratie/\">containerregistratie</a> en het <a href=\"/diensten/meerjaren-investeringsplan/\">meerjaren investeringsplan</a>." },
     ],
     verwant: [
       { label: "Container kapot of in storing", url: "/container-reparatie-storing/" },
@@ -681,14 +689,29 @@ export const diensten: readonly Dienst[] = [
     ],
     faq: [
       {
+        vraag: "Wie repareert een ondergrondse afvalcontainer?",
+        antwoord:
+          "B-Advice verzorgt inspectie, reiniging, reparatie en vervanging van onderdelen aan ondergrondse inzamelmiddelen, en ook complete refurbishment van verouderde containers.",
+      },
+      {
         vraag: "Wat houdt refurbishment van een ondergrondse container in?",
         antwoord:
-          "Een complete opknapbeurt: nieuwe bekleding, een mechanische revisie en indien gewenst een update naar de actuele veiligheidsstandaarden. De container presteert daarna als nieuw.",
+          "Een complete opknapbeurt: nieuwe bekleding, een mechanische revisie en waar gewenst een bijwerking naar de actuele veiligheidsstandaarden. De container kan daarna weer jaren mee, zonder de kosten en het straatwerk van een nieuwe plaatsing.",
+      },
+      {
+        vraag: "Wat is het verschil tussen reparatie en refurbishment?",
+        antwoord:
+          "Reparatie verhelpt één concreet mankement en verandert niets aan de levensduur. Refurbishment pakt de container in zijn geheel aan en is daarmee een alternatief voor vervanging.",
       },
       {
         vraag: "Wat valt er onder periodiek onderhoud?",
         antwoord:
-          "Periodieke inspecties en reinigingen, reparaties en vervanging van onderdelen, en waar nodig een complete mechanische revisie.",
+          "Periodieke inspecties en reinigingen, reparaties en vervanging van onderdelen, en waar nodig een complete mechanische revisie. Daarbij beoordelen wij de staat van de put apart van die van de container.",
+      },
+      {
+        vraag: "Wanneer is refurbishment geen optie meer?",
+        antwoord:
+          "Als de onderdelen niet meer leverbaar zijn, als de put niet meer voldoet, of als de capaciteit niet meer bij de omgeving past. In die gevallen houdt u met opknappen een probleem in stand dat u bij vervanging juist kunt oplossen.",
       },
       {
         vraag: "Helpt onderhoud tegen afval naast de container?",
