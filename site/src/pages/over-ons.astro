@@ -7,6 +7,7 @@ import Bovenregel from "../components/Bovenregel.astro";
 import Veegrij from "../components/Veegrij.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { overOns } from "../data/site";
+import { jsonLd } from "../lib/jsonld";
 
 const { tijdlijn, geschiedenis, team, aanpak } = overOns;
 
@@ -155,5 +156,5 @@ const overSchema = {
 
   <CtaBand />
 
-  <script type="application/ld+json" set:html={JSON.stringify(overSchema)} is:inline />
+  <script type="application/ld+json" set:html={jsonLd(overSchema)} is:inline />
 </Base>

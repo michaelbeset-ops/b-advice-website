@@ -43,8 +43,7 @@ def faq_schema(pairs):
 
 
 def _json(text):
-    import json
-    return json.dumps(text, ensure_ascii=False)
+    return page.json_ld(text)
 
 
 def faq_html(pairs):
@@ -68,11 +67,11 @@ def service_schema(url, name, description, service_type):
   {{
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://b-advice.info{url}#dienst",
-    "name": "{name}",
-    "serviceType": "{service_type}",
-    "description": "{description}",
-    "url": "https://b-advice.info{url}",
+    "@id": {page.json_ld("https://b-advice.info" + url + "#dienst")},
+    "name": {page.json_ld(name)},
+    "serviceType": {page.json_ld(service_type)},
+    "description": {page.json_ld(description)},
+    "url": {page.json_ld("https://b-advice.info" + url)},
     "provider": {{ "@id": "https://b-advice.info/#organisatie" }},
     "areaServed": {{ "@type": "Country", "name": "Nederland" }},
     "audience": {{ "@type": "Audience", "audienceType": "Gemeenten en afvalinzamelaars" }}

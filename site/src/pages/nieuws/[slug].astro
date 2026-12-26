@@ -9,6 +9,7 @@ import { bedrijf, hoofdactie } from "../../data/site";
 import { datumNL } from "../../lib/datum";
 import { leestijd, inhoudsopgave } from "../../lib/artikel";
 import { onderwerpenVan, onderwerp, verderLezen } from "../../lib/verband";
+import { jsonLd } from "../../lib/jsonld";
 
 export function getStaticPaths() {
   return artikelen.map((artikel) => ({
@@ -445,5 +446,5 @@ if (vragen.length) {
 
   <CtaBand />
 
-  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} is:inline />)}
+  {schema.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
 </Base>
