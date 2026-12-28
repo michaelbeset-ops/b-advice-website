@@ -805,7 +805,7 @@ export const artikelen: Artikel[] = [
     meta: {
       titel: "Afmetingen ondergrondse container: put en ruimte",
       omschrijving:
-        "Afmetingen van een ondergrondse container van 5 m³: de put, de bouwkuip, de inwerpopening en de ruimte die lediging, kabels, bomen en gevels vragen.",
+        "Een ondergrondse container van 5 m³ zit in een put van ongeveer 1,7 tot 1,95 meter in het vierkant en 2,6 tot 2,85 meter diep. Plus de ruimte eromheen.",
     },
     blokken: [
       {
