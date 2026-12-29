@@ -569,6 +569,7 @@ export const diensten: readonly Dienst[] = [
       { label: "KLIC-melding en kabels en leidingen", url: "/klic-melding-containerplaatsing/" },
       { label: "Projectleiding en projectbegeleiding", url: "/diensten/projectleiding/" },
       { label: "Plaatsen van inzamelmiddelen", url: "/diensten/plaatsing/" },
+      { label: "Bewonersparticipatie bij containerlocaties", url: "/diensten/bewonersparticipatie/" },
       { label: "Een locatie indienen", url: "/locatieaanvraag/" },
     ],
     faq: [
@@ -916,7 +917,7 @@ export const diensten: readonly Dienst[] = [
   {
     slug: "bewonersparticipatie",
     h1: "Bewonersparticipatie",
-    intro: "Effectieve communicatie met bewoners over wijzigingen in afvalinfrastructuur voor draagvlak en een soepele uitvoering.",
+    intro: "Bewoners betrekken bij nieuwe containerlocaties werkt het best met een voorstel op tafel, voordat de plek vastligt. B-Advice begeleidt gemeenten bij die bewonersparticipatie en bij de communicatie eromheen.",
     meta: {
       titel: "Bewonersparticipatie afvalinzameling | B-Advice",
       omschrijving: "Draagvlak creëren voor nieuwe inzamelpunten. B-Advice begeleidt het participatieproces met bewoners bij omgekeerd inzamelen en diftar.",
@@ -926,6 +927,20 @@ export const diensten: readonly Dienst[] = [
     blokken: [
       { type: "p", tekst: "Effectieve communicatie met bewoners over wijzigingen in de afvalinfrastructuur is essentieel voor draagvlak en een soepele uitvoering. B-Advice begeleidt gemeentes bij informatieavonden, nieuwsbrieven, digitale updates en directe bewonerscontacten." },
       { type: "p", tekst: "Wij zorgen voor duidelijke communicatie over het waarom en hoe van wijzigingen, beantwoorden vragen en verwerken feedback. Een goed participatietraject voorkomt bezwaren en versnelt de uitvoering." },
+      { type: "h2", tekst: "Participatie of communicatie, wat is het verschil?" },
+      { type: "p", tekst: "Bij bewonersparticipatie kunnen bewoners nog invloed hebben, bijvoorbeeld op de plek van een container. Bij bewonerscommunicatie legt u uit wat er verandert, waarom en wanneer. Een project heeft meestal allebei nodig, maar niet op hetzelfde moment." },
+      { type: "p", tekst: "Zeg er daarom vooraf bij waar bewoners over meedenken en wat al besloten is. Dat er een container komt, kan vastliggen terwijl de precieze plek nog open is. Wie dat onderscheid niet maakt, vraagt om reacties waar hij niets mee kan doen." },
+      { type: "h2", tekst: "Het juiste moment" },
+      { type: "p", tekst: "Vraagt u bewoners om een mening voordat er iets ligt, dan hebben zij niets om op te reageren. Vraagt u het nadat de locatie vastligt, dan krijgt u bezwaar. Het bruikbare moment zit ertussen, met een voorstel met varianten en de criteria waarop u kiest." },
+      { type: "ul", items: [
+        "Laat zien welke plekken zijn bekeken, en niet alleen welke het is geworden.",
+        "Leg de criteria uit, zoals loopafstand, het aantal huishoudens per container, bereikbaarheid voor de inzamelwagen en de ruimte in de ondergrond.",
+        "Vraag naar wat bewoners weten en u niet, zoals schoolroutes, parkeerdruk en plekken waar het nu al misgaat.",
+        "Koppel terug wat u met de reacties heeft gedaan, ook met de reacties die u niet overneemt.",
+      ] },
+      { type: "h2", tekst: "Wat u met de reacties doet" },
+      { type: "p", tekst: "Niet elke reactie vraagt om een andere plek. Zorgen over geur, geluid bij het legen of rommel gaan meestal over het beheer. Die lost u op met afspraken over lediging, reiniging en controle, want bij verschuiven verhuist de klacht mee." },
+      { type: "p", tekst: "Een opmerking over verkeersveiligheid of het zicht op een uitrit hoort terug naar de werkvoorbereiding. Iemand die er elke dag langsrijdt, weet soms iets wat niet op de tekening staat. Leg toezeggingen vast bij de locatie zelf, zodat ze volgend jaar nog bekend zijn." },
       { type: "h2", tekst: "Communicatiemiddelen" },
       { type: "ul", items: [
         "Informatieavonden en bewonersbijeenkomsten",
@@ -940,6 +955,8 @@ export const diensten: readonly Dienst[] = [
     ],
     verwant: [
       { label: "Locatieonderzoek en werkvoorbereiding", url: "/diensten/locatieonderzoek/" },
+      { label: "Bezwaar tegen een containerlocatie", url: "/nieuws/bezwaar-containerlocatie-bewoners/" },
+      { label: "Bijplaatsingen voorkomen", url: "/bijplaatsingen-voorkomen/" },
       { label: "Afval naast ondergrondse containers", url: "/nieuws/afval-naast-ondergrondse-containers/" },
       { label: "Omgekeerd inzamelen: wat verandert er", url: "/nieuws/omgekeerd-inzamelen/" },
     ],
@@ -947,7 +964,12 @@ export const diensten: readonly Dienst[] = [
       {
         vraag: "Wanneer betrekt u bewoners bij een locatiekeuze?",
         antwoord:
-          "Zo vroeg mogelijk, in de fase waarin de locatie nog kan schuiven. Bezwaren die pas tijdens de uitvoering binnenkomen, leiden tot vertraging in de besluitvorming.",
+          "Zodra er een voorstel met varianten ligt en de locatie nog kan schuiven. Bezwaren die pas tijdens de uitvoering binnenkomen, leiden tot vertraging in de besluitvorming.",
+      },
+      {
+        vraag: "Moet een gemeente de locatie aanpassen als bewoners bezwaar hebben?",
+        antwoord:
+          "Alleen als het bezwaar inhoudelijk klopt, bijvoorbeeld omdat de inzamelwagen er niet veilig kan staan. Gaat het over geur, geluid of rommel, dan ligt de oplossing meestal in het beheer.",
       },
       {
         vraag: "Welke communicatiemiddelen zet B-Advice in?",
