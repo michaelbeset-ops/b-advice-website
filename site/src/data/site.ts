@@ -566,6 +566,7 @@ export const diensten: readonly Dienst[] = [
       },
     ],
     verwant: [
+      { label: "Capaciteit en loopafstand", url: "/capaciteit-loopafstand-ondergrondse-containers/" },
       { label: "KLIC-melding en kabels en leidingen", url: "/klic-melding-containerplaatsing/" },
       { label: "Projectleiding en projectbegeleiding", url: "/diensten/projectleiding/" },
       { label: "Plaatsen van inzamelmiddelen", url: "/diensten/plaatsing/" },
@@ -746,6 +747,7 @@ export const diensten: readonly Dienst[] = [
       { type: "p", tekst: "De keuze van het inzamelmiddel volgt uit die twee. Een hoogbouwlocatie vraagt iets anders dan een rij eengezinswoningen, en de inworpopening moet passen bij wat mensen daadwerkelijk aanbieden." },
     ],
     verwant: [
+      { label: "Capaciteit en loopafstand", url: "/capaciteit-loopafstand-ondergrondse-containers/" },
       { label: "Omgekeerd inzamelen: wat verandert er", url: "/nieuws/omgekeerd-inzamelen/" },
       { label: "Diftar uitgelegd", url: "/nieuws/diftar-betalen-naar-gebruik/" },
       { label: "Meerjaren Investeringsplan", url: "/diensten/meerjaren-investeringsplan/" },
@@ -995,6 +997,158 @@ export interface TekstPagina {
 }
 
 export const tekstPaginas: readonly TekstPagina[] = [
+  {
+    slug: "capaciteit-loopafstand-ondergrondse-containers",
+    verwant: [
+      { label: "Locatieonderzoek en werkvoorbereiding", url: "/diensten/locatieonderzoek/" },
+      { label: "Afvalinzameling en management", url: "/diensten/afvalinzameling/" },
+      { label: "Bijplaatsingen voorkomen", url: "/bijplaatsingen-voorkomen/" },
+      { label: "Bezwaar tegen een containerlocatie", url: "/nieuws/bezwaar-containerlocatie-bewoners/" },
+    ],
+    h1: "Hoeveel huishoudens per ondergrondse container?",
+    intro:
+      "Waarom er geen vast getal bestaat, welke factoren het antwoord bepalen, en hoe loopafstand en capaciteit tegen elkaar in werken.",
+    meta: {
+      titel: "Capaciteit en loopafstand per container",
+      omschrijving:
+        "Hoeveel huishoudens er op een ondergrondse container kunnen, welke factoren dat bepalen, en hoe loopafstand en capaciteit tegen elkaar in werken.",
+    },
+    faq: [
+      {
+        vraag: "Hoeveel huishoudens kunnen er op een ondergrondse container?",
+        antwoord:
+          "Daar bestaat geen vast getal voor. Het hangt af van de capaciteit van de container, de ledigingsfrequentie, hoeveel restafval er per huishouden overblijft na scheiding, en het soort woningen. Dezelfde container bedient in een wijk met veel hoogbouw een ander aantal huishoudens dan in een straat met eengezinswoningen.",
+      },
+      {
+        vraag: "Wat is een acceptabele loopafstand tot een afvalcontainer?",
+        antwoord:
+          "Veel gemeenten leggen hier een maximum voor vast in hun eigen beleid. Dat getal is een keuze en geen natuurwet: korter betekent meer containers en dus hogere kosten, langer betekent meer bijplaatsingen en meer bezwaren. Welk maximum u hanteert, hoort vastgelegd te zijn voordat u locaties aanwijst.",
+      },
+      {
+        vraag: "Wat gebeurt er als de loopafstand te lang wordt?",
+        antwoord:
+          "Dan daalt de bereidheid om de container te gebruiken. Dat uit zich niet in klachten maar in gedrag: afval naast de dichtstbijzijnde container, in prullenbakken, of in de container van iemand anders. Een te lange loopafstand is daarmee een van de oorzaken van bijplaatsing die met een tuintje of handhaving niet op te lossen is.",
+      },
+      {
+        vraag: "Kun je capaciteit oplossen met vaker legen?",
+        antwoord:
+          "Tot op zekere hoogte. Vaker legen is een exploitatiekostenpost die elk jaar terugkomt, terwijl een extra container een eenmalige investering is met beheerkosten. Welke van de twee goedkoper is, hangt af van hoe structureel het tekort is: incidentele pieken vang je met frequentie op, een structureel tekort niet.",
+      },
+      {
+        vraag: "Hoe weet u of een locatie te krap zit?",
+        antwoord:
+          "Aan de vulgraad in combinatie met de meldingen. Een container die kort voor de lediging vol zit, zit goed; een container die structureel eerder vol is, zit te krap. Bijplaatsingsmeldingen op diezelfde locatie bevestigen dat beeld.",
+      },
+    ],
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Dit is de vraag die bij elk inzamelplan terugkomt, en er bestaat geen getal dat het antwoord is. Wie er toch een noemt, laat de factoren weg die het antwoord bepalen, en die factoren verschillen per wijk.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat betekent niet dat het een kwestie van gevoel is. Het aantal volgt uit een rekensom met vier grootheden, en de kunst zit in het eerlijk invullen daarvan.",
+      },
+      { type: "h2", tekst: "De vier grootheden" },
+      {
+        type: "tabel",
+        koppen: ["Grootheid", "Waar het van afhangt", "Waar het misgaat"],
+        rijen: [
+          [
+            "Capaciteit van de container",
+            "Het gekozen volume en het soort afval",
+            "Rekenen met het volume in plaats van met de bruikbare inhoud",
+          ],
+          [
+            "Ledigingsfrequentie",
+            "De route en het contract met de inzamelaar",
+            "Een frequentie aannemen die in de praktijk niet gehaald wordt",
+          ],
+          [
+            "Aanbod per huishouden",
+            "Hoeveel restafval er overblijft na scheiding, en het beleid daaromheen",
+            "Rekenen met een landelijk gemiddelde in plaats van met uw eigen cijfers",
+          ],
+          [
+            "Soort woningen",
+            "Hoogbouw of laagbouw, gezinsgrootte, bewonersverloop",
+            "Eén norm voor de hele gemeente hanteren",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "De derde is de lastigste en wordt het vaakst te optimistisch ingevuld. Verandert het beleid rondom scheiding, dan verandert het aanbod per huishouden, en daarmee het aantal huishoudens dat op een container past. Een capaciteitsberekening die is gemaakt bij het oude beleid, klopt na een beleidswijziging niet meer.",
+      },
+      {
+        type: "h2", tekst: "Waarom hoogbouw anders rekent" },
+      {
+        type: "p",
+        tekst:
+          "Bij hoogbouw horen meer huishoudens bij één punt, is er geen eigen ruimte om afval tijdelijk te bewaren, en wordt er vaker en in kleinere hoeveelheden aangeboden. Dat levert een hogere en gelijkmatiger belasting op, en een container die vaker wordt geopend slijt ook sneller.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Bij laagbouw is het aanbod ongelijkmatiger en sterker gebonden aan momenten in de week, en is er thuis ruimte om een zak te laten staan als de container vol is. Dat laatste is precies waarom een krappe locatie in laagbouw langer onopgemerkt blijft dan in hoogbouw.",
+      },
+      { type: "h2", tekst: "Loopafstand werkt tegen capaciteit in" },
+      {
+        type: "p",
+        tekst:
+          "Hier zit de eigenlijke afweging. Hoe minder containers u plaatst, hoe meer huishoudens er per container bij horen en hoe langer de loopafstand wordt. Hoe meer containers u plaatst, hoe korter de afstand en hoe hoger de kosten van aanleg en beheer.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Veel gemeenten leggen een maximale loopafstand vast in hun eigen beleid. Dat getal is een keuze, geen natuurwet, en het is verstandig om het vast te leggen voordat u locaties aanwijst in plaats van erna. Een norm die vooraf vastligt, is uit te leggen in een bezwaarprocedure; een norm die per locatie wordt bepaald, is dat niet.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Wat een te lange loopafstand kost, is bovendien geen theorie. Het uit zich niet in klachten maar in gedrag: afval naast de dichtstbijzijnde container, in prullenbakken, of bij de buren. Dat is een van de weinige oorzaken van bijplaatsing waar een containertuintje of handhaving niets aan verandert, omdat het niet om gemak gaat maar om afstand. De andere oorzaken staan bij <a href=\"/bijplaatsingen-voorkomen/\">bijplaatsingen voorkomen</a>.",
+      },
+      { type: "h2", tekst: "Capaciteit of frequentie" },
+      {
+        type: "p",
+        tekst:
+          "Zit een locatie te krap, dan zijn er twee routes, en ze vallen in verschillende begrotingen. Vaker legen is een exploitatiepost die elk jaar terugkomt. Een extra container is een eenmalige investering met beheerkosten erachteraan.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Gaat het om een piek rond feestdagen of een evenement, dan is frequentie het antwoord; daar plaatst u geen container voor bij.",
+          "Zit de container het hele jaar door kort na lediging alweer vol, dan is het structureel en koopt u met frequentie alleen tijd.",
+          "Is het tekort ontstaan door nieuwbouw of woningsplitsing, dan is het blijvend en hoort het in de investeringsplanning.",
+          "Verandert het aanbod door nieuw scheidingsbeleid, reken dan opnieuw voordat u iets besluit.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "De valkuil is dat frequentie de makkelijkste knop is: hij vraagt geen besluit, geen vergunning en geen graafwerk. Daardoor wordt een structureel capaciteitstekort jarenlang met ritten opgelost, en dat is op termijn de duurste variant.",
+      },
+      { type: "h2", tekst: "Hoe u het meet in plaats van schat" },
+      {
+        type: "ul",
+        items: [
+          "Leg de vulgraad per container naast de ledigingsmomenten. Vol kort voor lediging is goed; structureel eerder vol is te krap.",
+          "Leg de bijplaatsingsmeldingen per locatie ernaast, want die bevestigen of ontkrachten het beeld.",
+          "Kijk naar het aantal huishoudens dat werkelijk op die locatie is aangewezen, niet naar het aantal in de wijk.",
+          "Houd veranderingen bij: nieuwbouw, splitsing, sloop en beleidswijzigingen verschuiven de rekensom.",
+          "Vergelijk locaties onderling binnen dezelfde wijk, zodat u ziet of het aan de locatie ligt of aan de norm.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat vraagt dat de gegevens per container bekend zijn en niet per wijk. Die vastlegging loopt via <a href=\"/diensten/containerregistratie/\">containerregistratie</a>, de doorrekening naar locaties via het <a href=\"/diensten/locatieonderzoek/\">locatieonderzoek</a>, en de vertaling naar routes en inzamelmiddelen via <a href=\"/diensten/afvalinzameling/\">afvalinzameling en management</a>.",
+      },
+    ],
+  },
   {
     slug: "container-reparatie-storing",
     verwant: [
