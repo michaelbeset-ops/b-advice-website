@@ -54,6 +54,183 @@ export const nieuwsPagina = {
 // Nieuwste artikel eerst.
 export const artikelen: Artikel[] = [
   {
+    slug: "vorst-winter-ondergrondse-containers",
+    categorie: "Analyse",
+    datum: "2026-12-30",
+    h1: "Vorst en ondergrondse containers: wat er vastloopt en wat u vooraf regelt",
+    lead:
+      "Een vorstperiode legt geen containers plat, maar hij vergroot elk probleem dat er al was. En hij valt samen met de week waarin het afvalaanbod het hoogst is.",
+    samenvatting:
+      "Wat er bij vorst vastloopt aan ondergrondse containers, waarom de feestdagen het effect vergroten, en wat u vooraf kunt regelen.",
+    meta: {
+      titel: "Vorst en ondergrondse containers",
+      omschrijving:
+        "Wat er bij vorst vastloopt aan ondergrondse containers, van bevroren afval tot passystemen en bereikbaarheid, en wat u vooraf kunt regelen.",
+    },
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Over hitte en afvalinzameling wordt nagedacht, omdat de gevolgen zichtbaar en ruikbaar zijn. Vorst krijgt die aandacht zelden, terwijl een vorstperiode op meer plekken tegelijk ingrijpt: op de container, op het passysteem, op de route en op de bereikbaarheid van de locatie.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Bovendien valt kou in Nederland samen met de periode waarin het afvalaanbod het hoogst is. Dat is geen toeval maar de kalender: rond de feestdagen komt er meer verpakkingsmateriaal, meer restafval en meer glas bij, en juist in die week zijn er minder inzameldagen.",
+      },
+      { type: "h2", tekst: "Wat er werkelijk vastloopt" },
+      {
+        type: "h3", tekst: "Het afval in de container zelf" },
+      {
+        type: "p",
+        tekst:
+          "Dit is de grootste en de minst bekende. Nat afval dat in de kou aan elkaar en aan de wand vriest, komt er bij lediging niet vanzelf uit. De container wordt dan wel opgehesen en gekanteld, maar hij loopt niet leeg. Voor de inzamelaar lijkt de rit gereden, terwijl de container nog vol is, en de melding komt een dag later alsnog binnen.",
+      },
+      {
+        type: "h3", tekst: "Afdichtingen en bewegende delen" },
+      {
+        type: "p",
+        tekst:
+          "Water dat in een naad blijft staan en daarna bevriest, zet een klep of trommel vast. Dat is zelden schade maar wel uitval, en het treft bij voorkeur de containers waar de afdichting al niet meer goed sloot. Een vorstperiode legt daarmee vooral bloot welk onderhoud achterstallig was.",
+      },
+      {
+        type: "h3", tekst: "Het passysteem" },
+      {
+        type: "p",
+        tekst:
+          "Elektronica werkt in de kou minder goed, en batterijen leveren bij lage temperaturen minder vermogen. Een passysteem dat het grootste deel van het jaar probleemloos werkt, kan in een koude week de eerste meldingen opleveren. Dat is lastig te diagnosticeren, omdat het zich aandient als een mechanisch probleem: de container gaat niet open.",
+      },
+      {
+        type: "h3", tekst: "De bereikbaarheid van de locatie" },
+      {
+        type: "p",
+        tekst:
+          "Een kraanwagen heeft een stabiele opstelplaats nodig. Bij gladheid of sneeuw vervalt die op sommige locaties, en dan wordt de container overgeslagen. Hierbij speelt iets wat vaak over het hoofd wordt gezien: strooiroutes zijn gekozen op doorstroming voor verkeer, niet op de bereikbaarheid van inzamellocaties. Een container kan dus in een straat staan die bewust niet gestrooid wordt.",
+      },
+      {
+        type: "let-op",
+        label: "Let op",
+        tekst:
+          "Laat een vastzittende klep of trommel niet met kracht openen en gebruik geen heet water of strooizout op onderdelen. Daarmee verandert uitval in schade, en dan staat de container niet een dag uit maar tot het onderdeel er is.",
+      },
+      { type: "h2", tekst: "Waarom het effect zich opstapelt" },
+      {
+        type: "p",
+        tekst:
+          "De afzonderlijke problemen zijn klein. Het probleem is dat ze tegelijk optreden, en dat ze alle vier op hetzelfde uitkomen: de container is tijdelijk niet bruikbaar in de week waarin er het meeste wordt aangeboden.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Wat daarop volgt is voorspelbaar. Bewoners die voor een dichte of volle container staan, zetten hun zak ernaast. Dat is op dat moment ook niet onredelijk, want het alternatief is de zak mee terug naar huis nemen. Zodra er één zak staat, volgen de rest, en daarna is het een hotspot die ook na de dooi nog meldingen oplevert.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Zo wordt een week vorst een bijplaatsingsprobleem dat de rest van de winter doorloopt. Welke maatregelen daar daarna wel en niet tegen helpen, staat bij <a href=\"/bijplaatsingen-voorkomen/\">bijplaatsingen voorkomen</a>.",
+      },
+      { type: "h2", tekst: "Wat u vooraf kunt regelen" },
+      {
+        type: "stappen",
+        items: [
+          {
+            titel: "Bepaal welke locaties voorrang krijgen",
+            tekst:
+              "Niet elke locatie is even kwetsbaar. De plekken met de meeste huishoudens, de hoogste vulgraad en de meeste bijplaatsingshistorie zijn de plekken waar uitval het snelst escaleert. Leg die volgorde vast voordat het vriest, niet tijdens.",
+          },
+          {
+            titel: "Leg de afspraak met de inzamelaar vast",
+            tekst:
+              "Wat gebeurt er met een container die is overgeslagen: komt die dezelfde week terug of pas bij de volgende ronde? En hoe wordt teruggemeld dat een container niet leeg is gekomen? Zonder die terugmelding staat in uw systeem dat de rit is gereden.",
+          },
+          {
+            titel: "Plan het opruimen vooruit",
+            tekst:
+              "Bijplaatsingen bij vorst zijn te verwachten, dus zet de opruimcapaciteit klaar in plaats van er achteraan te lopen. Snel opruimen is hier goedkoper dan het alternatief, omdat het voorkomt dat de plek een hotspot wordt.",
+          },
+          {
+            titel: "Vertel bewoners waar ze wel terechtkunnen",
+            tekst:
+              "Een bericht dat een locatie tijdelijk uit is en waar het dichtstbijzijnde alternatief staat, scheelt meer zakken dan een oproep om afval niet bij te plaatsen. Mensen zoeken een oplossing, niet een regel.",
+          },
+          {
+            titel: "Haal het achterstallig onderhoud eruit voor het seizoen",
+            tekst:
+              "Afdichtingen die niet meer sluiten en mechanismen die al zwaar liepen, zijn in de kou als eerste aan de beurt. Een inspectieronde in het najaar is goedkoper dan een storingsronde in januari.",
+          },
+        ],
+      },
+      {
+        type: "kader",
+        titel: "Wat een vorstperiode u laat zien",
+        inhoud: [
+          {
+            type: "p",
+            tekst:
+              "Een koude week is ook een gratis stresstest. De containers die er als eerste mee ophouden, zijn de containers waar iets anders aan de hand is. Dat is informatie die u de rest van het jaar niet zo scherp krijgt.",
+          },
+          {
+            type: "lijst",
+            items: [
+              "Welke locaties als eerste uitvielen, en waaraan",
+              "Welke locaties zijn overgeslagen omdat de wagen er niet bij kon",
+              "Waar de bijplaatsingen zich concentreerden",
+              "Welke passystemen meldingen gaven in de kou",
+              "Welke containers na de dooi alsnog niet goed leegkwamen",
+            ],
+          },
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Leg dat per container vast in plaats van per melding, want dan is het volgend jaar een lijst met prioriteiten in plaats van een herinnering. Dat loopt via <a href=\"/diensten/containerregistratie/\">containerregistratie</a>, en wat eruit volgt aan onderhoud via <a href=\"/diensten/beheer-onderhoud/\">beheer, onderhoud en refurbishment</a>.",
+      },
+      {
+        type: "p",
+        tekst:
+          "De zomerse tegenhanger van dit verhaal staat in ons artikel over <a href=\"/nieuws/hitteprotocol-afvalinzameling-hittegolf-2026/\">de hittegolf als stresstest voor de inzameling</a>. De patronen lijken meer op elkaar dan u zou denken: in beide gevallen is het niet het weer dat de uitval veroorzaakt, maar het weer dat zichtbaar maakt waar de marge al op was.",
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            vraag: "Kan afval in een ondergrondse container bevriezen?",
+            antwoord:
+              "Ja. Nat afval kan aan elkaar en aan de wand vastvriezen, waardoor de container bij lediging wel wordt gekanteld maar niet leegloopt. Voor de inzamelaar lijkt de rit dan gereden, terwijl de container nog vol is.",
+          },
+          {
+            vraag: "Waarom gaat een container bij vorst niet open?",
+            antwoord:
+              "Dat kan twee oorzaken hebben die er aan de buitenkant hetzelfde uitzien. Water in een naad dat bevriest, kan een klep of trommel vastzetten. Daarnaast werken elektronica en batterijen in de kou minder goed, dus het kan ook aan het passysteem liggen.",
+          },
+          {
+            vraag: "Wat moet u niet doen bij een vastgevroren container?",
+            antwoord:
+              "Niet met kracht openen en geen heet water of strooizout op onderdelen gebruiken. Daarmee verandert tijdelijke uitval in schade, en dan staat de container niet een dag buiten gebruik maar tot het vervangende onderdeel er is.",
+          },
+          {
+            vraag: "Worden containers bij gladheid overgeslagen?",
+            antwoord:
+              "Dat kan, want de kraanwagen heeft een stabiele opstelplaats nodig. Houd er rekening mee dat strooiroutes zijn gekozen op doorstroming voor het verkeer en niet op de bereikbaarheid van inzamellocaties, dus een container kan in een straat staan die bewust niet wordt gestrooid.",
+          },
+          {
+            vraag: "Hoe voorkomt u bijplaatsingen tijdens een vorstperiode?",
+            antwoord:
+              "Door vooraf te bepalen welke locaties voorrang krijgen, de opruimcapaciteit klaar te zetten in plaats van er achteraan te lopen, en bewoners te vertellen waar het dichtstbijzijnde alternatief staat. Dat laatste scheelt meer zakken dan een oproep om niets bij te plaatsen.",
+          },
+        ],
+      },
+      {
+        type: "cta",
+        label: "Voorbereid het seizoen in",
+        kop: "Weten welke locaties als eerste omvallen",
+        tekst:
+          "Wij brengen per locatie in beeld waar uitval het snelst escaleert en wat er aan achterstallig onderhoud klaarstaat, zodat u een koude week ingaat met een volgorde in plaats van met meldingen.",
+      },
+    ],
+  },
+  {
     slug: "inschrijvingen-lopen-uiteen-aanbesteding-containers",
     categorie: "Analyse",
     datum: "2026-12-19",
