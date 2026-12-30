@@ -485,6 +485,7 @@ export const diensten: readonly Dienst[] = [
       },
     ],
     verwant: [
+      { label: "Containers bij nieuwbouw", url: "/ondergrondse-containers-nieuwbouw/" },
       { label: "Locatieonderzoek en werkvoorbereiding", url: "/diensten/locatieonderzoek/" },
     ],
     faq: [
@@ -623,6 +624,7 @@ export const diensten: readonly Dienst[] = [
       { type: "p", tekst: "De meeste vertraging bij plaatsingen ontstaat in de ondergrond en in de besluitvorming: een obstakel dat niet op tekening stond, of bezwaren van omwonenden die pas tijdens de uitvoering boven tafel komen. Beide zijn in de voorbereiding op te vangen, niet tijdens het graven." },
     ],
     verwant: [
+      { label: "Containers bij nieuwbouw", url: "/ondergrondse-containers-nieuwbouw/" },
       { label: "Semi-ondergronds of ondergronds?", url: "/semi-ondergrondse-container/" },
       { label: "KLIC-melding en kabels en leidingen", url: "/klic-melding-containerplaatsing/" },
       { label: "Locatieonderzoek en werkvoorbereiding", url: "/diensten/locatieonderzoek/" },
@@ -997,6 +999,147 @@ export interface TekstPagina {
 }
 
 export const tekstPaginas: readonly TekstPagina[] = [
+  {
+    slug: "ondergrondse-containers-nieuwbouw",
+    verwant: [
+      { label: "Locatieonderzoek en werkvoorbereiding", url: "/diensten/locatieonderzoek/" },
+      { label: "Projectleiding en projectbegeleiding", url: "/diensten/projectleiding/" },
+      { label: "Plaatsen van inzamelmiddelen", url: "/diensten/plaatsing/" },
+      { label: "Capaciteit en loopafstand", url: "/capaciteit-loopafstand-ondergrondse-containers/" },
+    ],
+    h1: "Ondergrondse containers in een nieuwbouwwijk: wanneer regelt u wat?",
+    intro:
+      "In een nieuwbouwproject is de inzamelvoorziening vaak het laatste waar iemand aan denkt, terwijl de plek ervan als een van de eerste dingen in de ondergrond vastligt.",
+    meta: {
+      titel: "Ondergrondse containers bij nieuwbouw",
+      omschrijving:
+        "Wanneer de inzamelvoorziening in een nieuwbouwwijk geregeld moet worden, wie wat regelt, en waarom wachten tot woonrijp maken duur uitpakt.",
+    },
+    faq: [
+      {
+        vraag: "Wanneer moet je de containerlocaties in een nieuwbouwwijk bepalen?",
+        antwoord:
+          "Bij voorkeur in het stedenbouwkundig plan, en uiterlijk voordat de wijk bouwrijp wordt gemaakt. Op dat moment liggen de kabels en leidingen nog niet en is de bestrating nog niet aangelegd, waardoor een containerput meeloopt in werk dat toch al gebeurt.",
+      },
+      {
+        vraag: "Wie regelt de ondergrondse containers bij nieuwbouw, de gemeente of de ontwikkelaar?",
+        antwoord:
+          "Dat verschilt per project en hoort vastgelegd te zijn in de afspraken tussen gemeente en ontwikkelaar. Het misverstand dat beide partijen denken dat de ander het regelt, is de meest voorkomende oorzaak van een wijk die bewoond wordt zonder inzamelvoorziening.",
+      },
+      {
+        vraag: "Hoe bereken je de capaciteit voor een wijk die er nog niet staat?",
+        antwoord:
+          "Niet op vulgraadgegevens, want die zijn er niet. Het begint bij het woningprogramma: aantal woningen, type en verwachte gezinssamenstelling, vertaald via uw eigen cijfers over aanbod per huishouden. Reken erop dat u na de eerste bewoning opnieuw moet kijken.",
+      },
+      {
+        vraag: "Wat doe je met de eerste bewoners voordat de containers er staan?",
+        antwoord:
+          "Dan is een tijdelijke voorziening nodig. Houd er rekening mee dat die periode gewoontes vormt: waar de eerste bewoners hun afval maandenlang hebben gebracht, blijven ze het brengen, ook als de definitieve container er eenmaal staat.",
+      },
+      {
+        vraag: "Kan een container later alsnog worden toegevoegd?",
+        antwoord:
+          "Technisch wel, maar dan graaft u in een straat die net af is, tussen kabels en leidingen die er al liggen, in een wijk waar al mensen wonen. Dat is een nieuw civiel project in plaats van een post in het grondwerk dat toch al plaatsvindt.",
+      },
+    ],
+    blokken: [
+      {
+        type: "p",
+        tekst:
+          "Een nieuwbouwwijk wordt ontworpen op woningen, groen, parkeren en ontsluiting. De plek waar het afval straks heen moet, komt vaak pas ter sprake als de rest al vastligt. En dat is laat, want een ondergrondse container vraagt een betonnen put van enkele meters diep, en die moet ergens staan waar geen kabels, leidingen of boomwortels zitten en waar een kraanwagen bij kan.",
+      },
+      {
+        type: "p",
+        tekst:
+          "De paradox is dus dat de voorziening waar het laatst over wordt nagedacht, het vroegst in de grond moet liggen.",
+      },
+      { type: "h2", tekst: "De volgorde, en wat uitstel kost" },
+      {
+        type: "tabel",
+        koppen: ["Fase", "Wat hier hoort te gebeuren", "Wat het kost als het later gebeurt"],
+        rijen: [
+          [
+            "Stedenbouwkundig plan",
+            "De inzamelpunten in het ontwerp opnemen, op basis van het woningprogramma en de loopafstand",
+            "Later passen en meten tussen wat er al is bedacht",
+          ],
+          [
+            "Afspraken met de ontwikkelaar",
+            "Vastleggen wie aanlegt, wie betaalt en wie eigenaar wordt",
+            "Discussie achteraf, terwijl de wijk al wordt bewoond",
+          ],
+          [
+            "Bouwrijp maken",
+            "De putten meenemen in het grondwerk, voordat kabels en leidingen liggen",
+            "Graven tussen bestaande kabels en leidingen, met verleggingsrisico",
+          ],
+          [
+            "Woonrijp maken",
+            "Bestrating, inrichting en afwerking rond de inzamelpunten",
+            "Bestrating openbreken die net is aangelegd",
+          ],
+          [
+            "Eerste bewoning",
+            "De voorziening in gebruik nemen, of een tijdelijke oplossing regelen",
+            "Bewoners die maandenlang improviseren en daar gewoontes van maken",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "De sprong tussen de derde en de vierde regel is waar het geld zit. Een put die meeloopt in het bouwrijp maken is een post in grondwerk dat toch al gebeurt. Dezelfde put na het woonrijp maken is een zelfstandig civiel project, met bestrating openbreken, verkeersmaatregelen en een omgeving waar al mensen wonen.",
+      },
+      { type: "h2", tekst: "De fout die het vaakst wordt gemaakt" },
+      {
+        type: "p",
+        tekst:
+          "Niet een verkeerde locatie, maar een onduidelijke verdeling. Gemeente en ontwikkelaar gaan er allebei van uit dat de ander de inzamelvoorziening regelt, en dat komt pas aan het licht wanneer de eerste bewoners de sleutel krijgen. Dan is het niet alleen een planningsprobleem maar ook een kostendiscussie, en die discussie wordt gevoerd op het moment dat niemand meer ruimte heeft om te schuiven.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Leg daarom per project vast wie de locaties aanwijst, wie de putten aanlegt, wie de containers plaatst, wie de netaansluiting regelt bij toegangscontrole, en wie na oplevering eigenaar en beheerder is. Dat laatste wordt het vaakst vergeten, en het bepaalt bij wie de eerste storing terechtkomt.",
+      },
+      { type: "h2", tekst: "Capaciteit ramen zonder gegevens" },
+      {
+        type: "p",
+        tekst:
+          "Bij een bestaande wijk rekent u met vulgraad en meldingen. Bij nieuwbouw heeft u die niet, en dat maakt de raming een ander soort werk. Het begint bij het woningprogramma en wordt vertaald via wat u in vergelijkbare wijken al weet.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Aantal woningen per inzamelpunt, afgeleid van het programma en niet van een vuistregel.",
+          "Het type woningen: hoogbouw belast een punt anders dan laagbouw, en gelijkmatiger.",
+          "De verwachte gezinssamenstelling, want die bepaalt het aanbod per huishouden.",
+          "De fasering: een wijk die in delen wordt opgeleverd, heeft tijdelijk een andere verdeling dan op de eindtekening.",
+          "Ruimte om bij te plaatsen, voor als de raming tegenvalt.",
+        ],
+      },
+      {
+        type: "p",
+        tekst:
+          "Dat laatste punt is het belangrijkste en het goedkoopste. Houd in het ontwerp rekening met een extra inzamelpunt dat u niet meteen aanlegt. Blijkt de raming te krap, dan is de locatie al bedacht en getoetst, in plaats van dat u achteraf moet zoeken in een wijk die af is. Hoe die raming werkt, staat op onze pagina over <a href=\"/capaciteit-loopafstand-ondergrondse-containers/\">capaciteit en loopafstand</a>.",
+      },
+      { type: "h2", tekst: "De eerste bewoners vormen het gedrag" },
+      {
+        type: "p",
+        tekst:
+          "In vrijwel elk project wonen er mensen voordat de definitieve voorziening er staat. Dat is op zichzelf niet te vermijden, maar het is wel te begeleiden. Wat die eerste bewoners maandenlang gewend raken, blijft hangen: de plek waar zij hun afval brengen, blijft de plek waar zij hun afval brengen, ook nadat de echte container in gebruik is genomen.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Regel daarom een tijdelijke voorziening die zo dicht mogelijk op de definitieve situatie zit, en vertel bij ingebruikname actief dat en waar het verandert. Een hotspot die in de bouwperiode is ontstaan, is daarna veel moeilijker weg te krijgen dan te voorkomen was.",
+      },
+      {
+        type: "p",
+        tekst:
+          "Wij begeleiden dit traject van locatiekeuze tot oplevering via <a href=\"/diensten/locatieonderzoek/\">locatieonderzoek en werkvoorbereiding</a> en <a href=\"/diensten/projectleiding/\">projectleiding</a>, en de uitvoering via <a href=\"/diensten/plaatsing/\">plaatsing van inzamelmiddelen</a>.",
+      },
+    ],
+  },
   {
     slug: "capaciteit-loopafstand-ondergrondse-containers",
     verwant: [
