@@ -8,6 +8,7 @@ pagina's nooit uit de pas lopen. Na een wijziging in de navigatie draai je eerst
 `tools/update_nav.py` en daarna de generators die dit bestand gebruiken.
 """
 import html
+import json
 import pathlib
 import re
 import importlib.util
@@ -33,11 +34,24 @@ HEAD_ASSETS = """  <meta charset="UTF-8">
   <link rel="stylesheet" href="/style.min.css">"""
 
 
+def json_ld(waarde):
+    """JSON voor binnen een <script type="application/ld+json">-blok.
+
+    json.dumps laat < en > gewoon staan. Een tekst als
+    `Demo</script><script>alert(1)</script>` sluit dan het scriptblok en opent
+    een eigen script. Door <, > en & als \\u-escape te schrijven blijft het
+    geldige JSON met precies dezelfde betekenis, maar ziet de browser er nooit
+    een tag in. Gebruik dit voor elke waarde die in JSON-LD terechtkomt.
+    """
+    return (json.dumps(waarde, ensure_ascii=False)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
+
+
 def breadcrumbs(trail):
     """trail: lijst van (naam, url) vanaf Home."""
     items = ",\n    ".join(
-        '{"@type":"ListItem","position":%d,"name":"%s","item":"https://b-advice.info%s"}'
-        % (n + 1, name, url)
+        '{"@type":"ListItem","position":%d,"name":%s,"item":%s}'
+        % (n + 1, json_ld(name), json_ld("https://b-advice.info" + url))
         for n, (name, url) in enumerate(trail)
     )
     return ('  <script type="application/ld+json">\n  {\n'

@@ -27,10 +27,11 @@ jobs:
     env:
       INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4adce37a07f5a37dfbdcb9eb0f612705' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
           cache: npm
@@ -38,7 +39,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Vorige staat ophalen
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: site/.indexnow-state.json
           key: indexnow-${{ github.run_id }}
@@ -47,7 +48,7 @@ jobs:
         run: python3 .seo/indexnow.py --key "$INDEXNOW_KEY" --wait-live
       - name: Nieuwe staat bewaren
         if: success() && hashFiles('site/.indexnow-state.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: site/.indexnow-state.json
           key: indexnow-${{ github.run_id }}

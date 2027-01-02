@@ -4,6 +4,8 @@
  * bron. Zo kunnen wat de bezoeker ziet en wat Google leest niet uit elkaar
  * lopen.
  */
+import { jsonLd } from "../lib/jsonld";
+
 interface Props {
   /** Van Home tot en met de huidige pagina. */
   spoor: readonly { label: string; url: string }[];
@@ -45,4 +47,4 @@ const schema = {
     ))}
   </ol>
 </nav>
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script type="application/ld+json" set:html={jsonLd(schema)} />

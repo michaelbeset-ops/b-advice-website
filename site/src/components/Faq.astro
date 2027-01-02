@@ -3,6 +3,8 @@
  * Accordeon op <details>. Native, toegankelijk en werkt zonder JavaScript.
  * Het FAQPage-blok gaat mee zodat Google de vragen kan tonen.
  */
+import { jsonLd } from "../lib/jsonld";
+
 interface Props {
   vragen: readonly { vraag: string; antwoord: string }[];
 }
@@ -38,4 +40,4 @@ const schema = {
     ))}
   </div>
 </section>
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script type="application/ld+json" set:html={jsonLd(schema)} />

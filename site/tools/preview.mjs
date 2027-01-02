@@ -67,7 +67,12 @@ for (const bron of await bestanden(BRON)) {
       .replaceAll('href="/', `href="${BASIS}/`)
       .replaceAll('src="/', `src="${BASIS}/`)
       .replace("</head>", `${NOINDEX}\n</head>`)
-      .replace(/(<body[^>]*>)/, `$1\n${BANNER}`);
+      .replace(/(<body[^>]*>)/, `$1\n${BANNER}`)
+      // tools/csp.py zet alleen inline scripts met data-eigen op de witte
+      // lijst. De inline scripts uit de Astro-build horen bij de site zelf;
+      // JSON-LD wordt niet uitgevoerd en blijft ongemarkeerd.
+      .replace(/<script(?![^>]*\ssrc=)(?![^>]*application\/ld\+json)(?![^>]*data-eigen)([^>]*)>/g,
+        "<script$1 data-eigen>");
     await fs.writeFile(doel, html);
     aantal++;
   } else {
